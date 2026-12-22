@@ -1,7 +1,6 @@
 export const BRAND_LOGO_URL = '/images/logo_pearl.png';
 
-export const HERO_IMAGE_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAS-T2yyVRYx0uCRPWz_AsSyhvXOle_2RhEvVq0eyraAc-hdqka7spugS6UiD_Bc9CpHZtdZ9VadK8qthr5AAVCOU_g_88XhqPkFY-pNq5LfdmcY_YszY-Cv98oXLyciese-U1cYp8QZB7GVBpxBB_kA4T9s8FjGnxA0iaic7Vc8ZRIlmkuVYHDjayJaamp7XDgYAQhte_zi97Jq0NVcRseufBgWZfeHpgMLvkf221X1bjWoKHMocoQTg';
+export const HERO_IMAGE_URL = '/images/homebg.jpeg';
 
 export interface DestinationItem {
   id: string;

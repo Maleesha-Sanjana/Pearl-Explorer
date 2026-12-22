@@ -28,12 +28,12 @@ export default function HeroSection({ onSearch }: HeroSectionProps) {
     <section className="relative overflow-hidden bg-light-primary">
       <Image
         src={HERO_IMAGE_URL}
-        alt="Golden hour aerial view of Sri Lanka tropical coastline and emerald hills"
+        alt="Collage of iconic Sri Lankan destinations including Sigiriya, Ella, Galle, and wildlife"
         fill
         priority
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-light-primary/85 via-light-primary/70 to-light-primary/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-light-primary/70 via-light-primary/45 to-light-primary/75" />
 
       <div className="relative max-w-7xl mx-auto px-4 md:px-6 pt-16 pb-20 md:pt-24 md:pb-28 flex flex-col gap-10">
         <div className="max-w-3xl flex flex-col gap-5">
