@@ -26,9 +26,9 @@ export default function Navbar() {
             src={BRAND_LOGO_URL}
             alt="Pearl Explorer — Travel Your Own"
             width={160}
-            height={48}
+            height={59}
             priority
-            className="h-12 w-auto object-contain mix-blend-multiply"
+            className="h-12 w-auto object-contain"
           />
         </a>
 

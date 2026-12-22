@@ -19,13 +19,13 @@ export default function Footer() {
     <footer className="bg-light-primary text-light-on-primary pt-16 pb-24">
       <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-on-primary/15">
         <div className="md:col-span-4 flex flex-col gap-4">
-          <div className="inline-flex items-center self-start bg-light-surface px-3 py-1.5 rounded-lg">
+          <div className="inline-flex items-center self-start bg-light-surface px-3.5 py-2 rounded-lg">
             <Image
               src={BRAND_LOGO_URL}
               alt="Pearl Explorer — Travel Your Own"
               width={150}
-              height={44}
-              className="h-11 w-auto object-contain mix-blend-multiply"
+              height={55}
+              className="h-11 w-auto object-contain"
             />
           </div>
           <p className="font-body text-body-md text-light-on-primary/80 max-w-sm">

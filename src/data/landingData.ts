@@ -1,5 +1,4 @@
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBB5kGSBI0dQJMDGj9tbnt1BfCKC3dPUAfRr54_2bJ4_hEoDx2zrNLgREylBaFH3KOotxvWVcauU8ACJjPZnEHZa83JucNP-ylr_P0BlQqzJrRxylVAXtuOd_7aTgca95J3d-UJsKgOhY9O5L4u3TwxJSXLgQC4GGkGweeOhIlZdpDomRQDEbohj1onKtLW_YaFa7s5dpL3s_6MTQAvtU9vDEGzNFdUkDDSnh7mNs4Hd1XRNpS62_sR0rf-';
+export const BRAND_LOGO_URL = '/images/logo_pearl.png';
 
 export const HERO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrAS-T2yyVRYx0uCRPWz_AsSyhvXOle_2RhEvVq0eyraAc-hdqka7spugS6UiD_Bc9CpHZtdZ9VadK8qthr5AAVCOU_g_88XhqPkFY-pNq5LfdmcY_YszY-Cv98oXLyciese-U1cYp8QZB7GVBpxBB_kA4T9s8FjGnxA0iaic7Vc8ZRIlmkuVYHDjayJaamp7XDgYAQhte_zi97Jq0NVcRseufBgWZfeHpgMLvkf221X1bjWoKHMocoQTg';

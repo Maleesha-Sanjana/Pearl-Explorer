@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Pearl Explorer — Discover Sri Lanka, Your Way',
   description:
     'Plan your perfect Sri Lankan adventure. Explore breathtaking destinations, book trusted local guides, and create unforgettable travel experiences — all in one place.',
+  icons: {
+    icon: '/images/logo_pearl.png',
+  },
 };
 
 export default function RootLayout({
