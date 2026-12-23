@@ -1,4 +1,5 @@
-import Image from 'next/image';
+import Link from 'next/link';
+import GuideAvatar from '@/components/GuideAvatar';
 import { TOUR_GUIDES } from '@/data/landingData';
 
 export default function TourGuidesSection() {
@@ -33,12 +34,12 @@ export default function TourGuidesSection() {
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-4">
-                  <Image
+                  <GuideAvatar
                     src={guide.image}
                     alt={guide.imageAlt}
-                    width={64}
-                    height={64}
-                    className="w-16 h-16 rounded-full object-cover border border-warm-sand-border shrink-0"
+                    name={guide.name}
+                    size={64}
+                    className="w-16 h-16"
                   />
                   <div>
                     <h3 className="font-title text-title-lg text-light-on-surface">{guide.name}</h3>
@@ -98,18 +99,18 @@ export default function TourGuidesSection() {
               </div>
 
               <footer className="grid grid-cols-2 gap-3">
-                <a
-                  href="#trip-planner"
+                <Link
+                  href="/tour-guides"
                   className="inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors"
                 >
                   <span>View Profile</span>
-                </a>
-                <a
-                  href="#trip-planner"
+                </Link>
+                <Link
+                  href="/tour-guides"
                   className="inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity"
                 >
                   <span>Book Guide</span>
-                </a>
+                </Link>
               </footer>
             </article>
           ))}

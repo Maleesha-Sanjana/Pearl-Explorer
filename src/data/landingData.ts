@@ -182,6 +182,8 @@ export interface TourGuideItem {
   experience: string;
   availability: string;
   ratePerDay: number;
+  bio: string;
+  licenseId: string;
   image: string;
   imageAlt: string;
 }
@@ -198,6 +200,8 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     experience: '11 Years',
     availability: 'Available Jan – Mar',
     ratePerDay: 65,
+    bio: 'Archaeology graduate specializing in Sigiriya, Polonnaruwa, and scenic Kandy–Ella rail routes.',
+    licenseId: 'SLTDA-NTG-2184',
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrA3hso4kVrEjZedapcXXgxp_V2cs67wpBlE59LWsLsDW_pLh50gTr_kaWztS4C9T3FHZ6MGC7tl16qdH-qGG4ZHEi3qpUxaVtBh1_88EwhVJFQZF5tCHE9lFw-ncxIbXAv2LA_n1ZN46KGcUoaajHn0CdErPdaHBihpqoGBftwGx53RPLVmhW4AQvzpT4sX-60cB0VAHtxvLJDmZcJQ0bHh2YgmtQXVdhasdQtlZpCiavnSJR2J',
     imageAlt: 'Rohan Perera, Sri Lankan Tour Guide',
@@ -213,6 +217,8 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     experience: '8 Years',
     availability: 'Available Now',
     ratePerDay: 70,
+    bio: 'Culinary storyteller curating spice garden visits, Galle Fort walks, and Nuwara Eliya tea tastings.',
+    licenseId: 'SLTDA-NTG-3041',
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrBcX5d1k30zxh37fhswWm8TnQZn1Jc4hhoXirTdhhMR1FPcGJfMtuV7jodJ4u7Yk8Qj-gcVSFF4EqiHknAYr-rzvWJm0DJLEu-unGySQNP2ubtx4zKOUnND4npX1kX9Cw_IK0s1WrB0KmnQ8laAm1nWjGXhMS8PQMOXzdEF7wBddBmmMk2mI172Z2UcFZuk3i5Kj1Zyjvzlg3EP4pY0BISqiRjxs03uaMG8IWWkeFmZJHk4uF-K',
     imageAlt: 'Amaya Wickramasinghe, Sri Lankan Tour Guide',
@@ -228,6 +234,8 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     experience: '14 Years',
     availability: 'Available Feb – Apr',
     ratePerDay: 80,
+    bio: 'Certified naturalist guiding ethical leopard safaris in Yala, Minneriya, and Wilpattu National Parks.',
+    licenseId: 'SLTDA-NTG-1659',
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrBl9HOSwH6YsxaP6oPSJbZh0OEfoDpG1KiQFK9reA0wVpTAfZujIt881cY6QYm8r1hFYR-RycPraVXMs4L4FKyoK0md8Oo49b1gwfT1zUp_froorTP5LOROco7_0rIyt2ktCKRIzFM5_2zMIobM1cnRdYy3d_aojAr9va5wb4wjCC4G11FuOODvmBv_5vIeV-mIZoZdoIGq6p4mE9dAvwy8YzeuFGFMlgZw8bNT4An-AEpBWgxo',
     imageAlt: 'Kasun Jayawardena, Wildlife Safari Specialist',

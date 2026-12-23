@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Explore Destinations', href: '/explore-destinations' },
   { label: 'Plan Your Trip', href: '/trip-planner' },
-  { label: 'Tour Guides', href: '/#tour-guides' },
+  { label: 'Tour Guides', href: '/tour-guides' },
   { label: 'Hotels', href: '/#hotels' },
   { label: 'Transport', href: '/#journey-modules' },
   { label: 'Safari & Activities', href: '/#journey-modules' },

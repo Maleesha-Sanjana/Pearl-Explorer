@@ -79,7 +79,7 @@ export default function Footer() {
             Trip Planner
           </Link>
           <Link
-            href="/#tour-guides"
+            href="/tour-guides"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Tour Guides

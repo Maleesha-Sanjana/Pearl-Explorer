@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { FormEvent, useMemo, useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
+import GuideAvatar from '@/components/GuideAvatar';
 import Navbar from '@/components/Navbar';
 import {
   CLASSIC_ITINERARY_BLOCKS,
@@ -184,12 +184,12 @@ export default function TripPlannerPageClient() {
               </div>
 
               <div className="flex items-center gap-3.5">
-                <Image
+                <GuideAvatar
                   src={COLLABORATING_GUIDE.avatar}
                   alt={COLLABORATING_GUIDE.name}
-                  width={52}
-                  height={52}
-                  className="w-13 h-13 rounded-full object-cover border border-warm-sand-border shrink-0"
+                  name={COLLABORATING_GUIDE.name}
+                  size={52}
+                  className="w-13 h-13"
                 />
                 <div>
                   <h3 className="font-title text-title-md text-light-on-surface">

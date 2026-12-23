@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
+import GuideAvatar from '@/components/GuideAvatar';
 import Navbar from '@/components/Navbar';
 import { ExploreDestinationItem } from '@/data/destinationsData';
 
@@ -86,7 +87,7 @@ export default function DestinationDetailClient({ destination }: DestinationDeta
                   </button>
 
                   <Link
-                    href="/#tour-guides"
+                    href="/tour-guides"
                     className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-light-surface border border-warm-sand-border font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors"
                   >
                     <span>{destination.guideCtaLabel}</span>
@@ -172,12 +173,12 @@ export default function DestinationDetailClient({ destination }: DestinationDeta
               </h2>
 
               <div className="flex items-center gap-3.5">
-                <Image
+                <GuideAvatar
                   src={destination.recommendedGuide.avatar}
                   alt={destination.recommendedGuide.name}
-                  width={56}
-                  height={56}
-                  className="w-14 h-14 rounded-full object-cover border border-warm-sand-border shrink-0"
+                  name={destination.recommendedGuide.name}
+                  size={56}
+                  className="w-14 h-14"
                 />
                 <div>
                   <div className="font-title text-title-md text-light-on-surface">
@@ -208,7 +209,7 @@ export default function DestinationDetailClient({ destination }: DestinationDeta
               </p>
 
               <Link
-                href="/#tour-guides"
+                href="/tour-guides"
                 className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity"
               >
                 <span>View {destination.recommendedGuide.firstName}&apos;s Profile &amp; Chat</span>
