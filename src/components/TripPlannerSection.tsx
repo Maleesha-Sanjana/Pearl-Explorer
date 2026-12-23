@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import {
   COLOMBO_HUB,
@@ -300,6 +301,15 @@ export default function TripPlannerSection() {
               </span>
               <span>Create My Trip</span>
             </button>
+            <Link
+              href="/trip-planner"
+              className="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary hover:underline"
+            >
+              <span>Open Full Itinerary</span>
+              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                arrow_forward
+              </span>
+            </Link>
             <span className="font-body text-body-sm text-light-on-surface-variant">
               Free itinerary preview • No upfront payment
             </span>

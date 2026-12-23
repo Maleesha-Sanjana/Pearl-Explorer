@@ -9,7 +9,7 @@ import { BRAND_LOGO_URL } from '@/data/landingData';
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Explore Destinations', href: '/explore-destinations' },
-  { label: 'Plan Your Trip', href: '/#trip-planner' },
+  { label: 'Plan Your Trip', href: '/trip-planner' },
   { label: 'Tour Guides', href: '/#tour-guides' },
   { label: 'Hotels', href: '/#hotels' },
   { label: 'Transport', href: '/#journey-modules' },
@@ -62,7 +62,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
-            href="/#trip-planner"
+            href="/trip-planner"
             aria-label="My Trip Cart"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 font-label text-label-md hover:opacity-90 transition-opacity"
           >
@@ -75,13 +75,13 @@ export default function Navbar() {
             </span>
           </Link>
           <Link
-            href="/#trip-planner"
+            href="/trip-planner"
             className="hidden sm:inline-flex font-label text-label-lg text-light-on-surface hover:text-light-primary px-2.5 py-2 transition-colors"
           >
             Sign In
           </Link>
           <Link
-            href="/#trip-planner"
+            href="/trip-planner"
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
           >
             <span>Get Started</span>

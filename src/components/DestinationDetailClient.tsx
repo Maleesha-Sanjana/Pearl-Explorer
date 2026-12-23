@@ -96,7 +96,7 @@ export default function DestinationDetailClient({ destination }: DestinationDeta
                 {addedToTrip && (
                   <p className="font-body text-body-sm text-light-tertiary">
                     Saved! Continue customizing your route in the{' '}
-                    <Link href="/#trip-planner" className="underline font-semibold">
+                    <Link href="/trip-planner" className="underline font-semibold">
                       Trip Planner
                     </Link>
                     .

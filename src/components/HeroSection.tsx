@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { HERO_IMAGE_URL } from '@/data/landingData';
 
@@ -62,15 +63,15 @@ export default function HeroSection({ onSearch }: HeroSectionProps) {
                 arrow_forward
               </span>
             </a>
-            <a
-              href="#trip-planner"
+            <Link
+              href="/trip-planner"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-light-surface text-light-primary font-label text-label-lg hover:bg-light-surface-dim transition-colors"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
                 map
               </span>
               <span>Plan My Trip</span>
-            </a>
+            </Link>
           </div>
         </div>
 

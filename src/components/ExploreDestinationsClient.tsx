@@ -109,7 +109,7 @@ export default function ExploreDestinationsClient() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="font-body text-body-md text-light-on-surface-variant">{countText}</p>
               <Link
-                href="/#trip-planner"
+                href="/trip-planner"
                 className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline"
               >
                 <span>Open Trip Planner</span>
