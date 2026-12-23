@@ -1,10 +1,78 @@
 'use client';
 
-import { useState } from 'react';
-import { PLANNER_DESTINATIONS } from '@/data/landingData';
+import Image from 'next/image';
+import { useMemo, useState } from 'react';
+import {
+  COLOMBO_HUB,
+  MAP_STOPS,
+  MapStopInfo,
+  PLANNER_DESTINATIONS,
+  SRI_LANKA_MAP_URL,
+} from '@/data/landingData';
+
+type PlannerDest = (typeof PLANNER_DESTINATIONS)[number];
+
+function estimateRoadKm(a: MapStopInfo, b: MapStopInfo): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const sinLat = Math.sin(dLat / 2);
+  const sinLng = Math.sin(dLng / 2);
+  const h =
+    sinLat * sinLat + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sinLng * sinLng;
+  const straightKm = 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  return Math.max(25, Math.round((straightKm * 1.38) / 5) * 5);
+}
+
+function formatDriveDuration(km: number, fromId: string, toId: string): string {
+  if ((fromId === 'Kandy' && toId === 'Ella') || (fromId === 'Ella' && toId === 'Kandy')) {
+    return 'Scenic Train • 6h';
+  }
+  const totalMinutes = Math.round((km / 46) * 60);
+  const hours = Math.floor(totalMinutes / 60);
+  const mins = Math.round((totalMinutes % 60) / 5) * 5;
+  if (hours === 0) return `${mins}m drive`;
+  if (mins === 0 || mins === 60) return `${hours + (mins === 60 ? 1 : 0)}h drive`;
+  return `${hours}h ${mins}m drive`;
+}
+
+function buildSmoothRoutePath(points: MapStopInfo[]): string {
+  if (points.length < 2) return '';
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i];
+    const p1 = points[i + 1];
+    const mx = (p0.x + p1.x) / 2;
+    const my = (p0.y + p1.y) / 2;
+    const dx = p1.x - p0.x;
+    const dy = p1.y - p0.y;
+    const len = Math.hypot(dx, dy) || 1;
+    // Gentle arc curve perpendicular to segment
+    const curveOffset = Math.min(34, len * 0.16) * (i % 2 === 0 ? -1 : 1);
+    const cx = mx + (-dy / len) * curveOffset;
+    const cy = my + (dx / len) * curveOffset;
+    d += ` Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${p1.x} ${p1.y}`;
+  }
+  return d;
+}
+
+function getLabelPositionClasses(align?: 'left' | 'right' | 'top' | 'bottom'): string {
+  switch (align) {
+    case 'left':
+      return 'right-full mr-2 top-1/2 -translate-y-1/2';
+    case 'top':
+      return 'bottom-full mb-1.5 left-1/2 -translate-x-1/2';
+    case 'bottom':
+      return 'top-full mt-1.5 left-1/2 -translate-x-1/2';
+    case 'right':
+    default:
+      return 'left-full ml-2 top-1/2 -translate-y-1/2';
+  }
+}
 
 export default function TripPlannerSection() {
-  const [selectedDestinations, setSelectedDestinations] = useState<string[]>([
+  const [selectedDestinations, setSelectedDestinations] = useState<PlannerDest[]>([
     'Sigiriya',
     'Kandy',
     'Ella',
@@ -17,22 +85,56 @@ export default function TripPlannerSection() {
   const [collaborateWithGuide, setCollaborateWithGuide] = useState(true);
   const [previewGenerated, setPreviewGenerated] = useState(false);
 
-  const toggleDestination = (dest: string) => {
+  const toggleDestination = (dest: PlannerDest) => {
     setSelectedDestinations((prev) =>
       prev.includes(dest) ? prev.filter((item) => item !== dest) : [...prev, dest]
     );
     setPreviewGenerated(false);
   };
 
+  const routePoints = useMemo<MapStopInfo[]>(() => {
+    if (selectedDestinations.length === 0) return [COLOMBO_HUB];
+    return [COLOMBO_HUB, ...selectedDestinations.map((dest) => MAP_STOPS[dest])];
+  }, [selectedDestinations]);
+
+  const routeLegs = useMemo(() => {
+    const legs: Array<{
+      step: number;
+      stop: MapStopInfo;
+      km: number;
+      durationLabel: string;
+    }> = [];
+    for (let i = 1; i < routePoints.length; i++) {
+      const prev = routePoints[i - 1];
+      const curr = routePoints[i];
+      const km = estimateRoadKm(prev, curr);
+      legs.push({
+        step: i,
+        stop: curr,
+        km,
+        durationLabel: formatDriveDuration(km, prev.id, curr.id),
+      });
+    }
+    return legs;
+  }, [routePoints]);
+
+  const estimatedKm = useMemo(
+    () => routeLegs.reduce((sum, leg) => sum + leg.km, 0),
+    [routeLegs]
+  );
+
+  const routePath = useMemo(() => buildSmoothRoutePath(routePoints), [routePoints]);
+
   const routeSummary =
     selectedDestinations.length > 0
       ? `Colombo → ${selectedDestinations.join(' → ')}`
       : 'Colombo (Select stops to preview route)';
 
-  const estimatedKm = selectedDestinations.length > 0 ? 118 + selectedDestinations.length * 100 : 0;
-
   return (
-    <section id="trip-planner" className="py-16 md:py-20 bg-light-surface-dim border-y border-warm-sand-border">
+    <section
+      id="trip-planner"
+      className="py-16 md:py-20 bg-light-surface-dim border-y border-warm-sand-border"
+    >
       <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 bg-light-surface rounded-xl border border-warm-sand-border p-6 md:p-8 shadow-sm flex flex-col gap-6">
           <div className="flex flex-col gap-2">
@@ -40,18 +142,34 @@ export default function TripPlannerSection() {
               Your Journey, Your Way
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Build a custom day-by-day route across Sri Lanka, or pair up with a licensed local guide.
+              Build a custom day-by-day route across Sri Lanka, or pair up with a licensed local
+              guide.
             </p>
           </div>
 
           {/* Select Destinations */}
           <div className="flex flex-col gap-2.5">
-            <span className="font-label text-label-md text-light-on-surface">
-              1. Select Destinations
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-md text-light-on-surface">
+                1. Select Destinations (Click chips or pins on the map)
+              </span>
+              {selectedDestinations.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedDestinations([]);
+                    setPreviewGenerated(false);
+                  }}
+                  className="font-label text-label-sm text-light-on-secondary-container hover:underline"
+                >
+                  Clear route
+                </button>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
               {PLANNER_DESTINATIONS.map((dest) => {
-                const isSelected = selectedDestinations.includes(dest);
+                const orderIdx = selectedDestinations.indexOf(dest);
+                const isSelected = orderIdx !== -1;
                 return (
                   <button
                     key={dest}
@@ -60,11 +178,16 @@ export default function TripPlannerSection() {
                     onClick={() => toggleDestination(dest)}
                     className={
                       isSelected
-                        ? 'px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md transition-colors'
-                        : 'px-3.5 py-1.5 rounded-full border border-warm-sand-border bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors'
+                        ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md transition-colors shadow-sm'
+                        : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-warm-sand-border bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors'
                     }
                   >
-                    {dest}
+                    {isSelected && (
+                      <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-light-primary text-light-on-primary font-mono text-[10px] leading-none">
+                        {orderIdx + 1}
+                      </span>
+                    )}
+                    <span>{dest}</span>
                   </button>
                 );
               })}
@@ -192,97 +315,170 @@ export default function TripPlannerSection() {
           )}
         </div>
 
-        {/* Interactive Map Preview Card */}
+        {/* Interactive Illustrated Sri Lanka Map Preview Card */}
         <div className="lg:col-span-5 bg-light-surface rounded-xl border border-warm-sand-border p-6 shadow-sm flex flex-col gap-5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="font-title text-title-lg text-light-on-surface">Live Route Preview</h3>
               <p className="font-body text-body-sm text-light-on-surface-variant">{routeSummary}</p>
             </div>
-            <span className="font-mono text-mono-md text-light-on-secondary-container tabular-nums shrink-0">
+            <span className="font-mono text-mono-md text-light-on-secondary-container tabular-nums shrink-0 px-2.5 py-1 rounded-full bg-light-secondary-container">
               {estimatedKm} km
             </span>
           </div>
 
-          <div className="rounded-lg bg-light-secondary-container/40 border border-warm-sand-border p-5 flex items-center justify-center">
-            <svg
-              viewBox="0 0 260 340"
-              className="w-full max-w-[230px] h-auto"
-              aria-label="Sri Lanka route preview map"
-            >
-              <path
-                d="M115,18 C135,18 148,38 156,62 C166,92 195,120 205,155 C215,190 214,238 188,278 C164,312 126,326 96,318 C72,310 56,282 52,248 C48,210 40,175 48,136 C56,96 76,55 95,28 C102,20 108,18 115,18 Z"
-                fill="#F4EBDD"
-                stroke="#1B8A83"
-                strokeWidth="2.5"
+          <div className="rounded-xl bg-[#F7F6F2] border border-warm-sand-border p-2 sm:p-3 overflow-hidden">
+            <div className="relative w-full max-w-[360px] mx-auto aspect-[3/4]">
+              <Image
+                src={SRI_LANKA_MAP_URL}
+                alt="Illustrated Sri Lanka map showing destinations and live route"
+                fill
+                className="object-contain select-none pointer-events-none"
               />
-              <path
-                d="M62,218 Q105,145 130,115 Q138,155 128,175 Q148,200 156,225"
-                fill="none"
-                stroke="#123B4A"
-                strokeWidth="2.5"
-                strokeDasharray="5 4"
-              />
-              <circle cx="62" cy="218" r="6" fill="#123B4A" />
-              <text x="20" y="222" fontSize="11" fontFamily="Commissioner" fill="#1F2933" fontWeight="600">
-                Colombo
-              </text>
-              <circle
-                cx="130"
-                cy="115"
-                r="6"
-                fill={selectedDestinations.includes('Sigiriya') ? '#F26D1F' : '#1B8A83'}
-              />
-              <text x="140" y="118" fontSize="11" fontFamily="Commissioner" fill="#1F2933" fontWeight="600">
-                Sigiriya
-              </text>
-              <circle
-                cx="128"
-                cy="175"
-                r="6"
-                fill={selectedDestinations.includes('Kandy') ? '#F26D1F' : '#1B8A83'}
-              />
-              <text x="82" y="175" fontSize="11" fontFamily="Commissioner" fill="#1F2933" fontWeight="600">
-                Kandy
-              </text>
-              <circle
-                cx="156"
-                cy="225"
-                r="7"
-                fill={selectedDestinations.includes('Ella') ? '#245B45' : '#1B8A83'}
-              />
-              <text x="166" y="229" fontSize="11" fontFamily="Commissioner" fill="#1F2933" fontWeight="600">
-                Ella
-              </text>
-            </svg>
+
+              {/* Animated Curved Route Line Overlay */}
+              <svg
+                viewBox="0 0 720 960"
+                className="absolute inset-0 w-full h-full pointer-events-none"
+                aria-hidden="true"
+              >
+                {routePath && (
+                  <>
+                    <path
+                      d={routePath}
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      opacity="0.92"
+                    />
+                    <path
+                      d={routePath}
+                      fill="none"
+                      stroke="#F26D1F"
+                      strokeWidth="4.5"
+                      strokeDasharray="10 7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="animate-route-flow"
+                    />
+                  </>
+                )}
+              </svg>
+
+              {/* Colombo Start Hub Pin */}
+              <div
+                style={{
+                  left: `${(COLOMBO_HUB.x / 720) * 100}%`,
+                  top: `${(COLOMBO_HUB.y / 960) * 100}%`,
+                }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
+              >
+                <div className="relative flex items-center justify-center">
+                  <span className="w-5 h-5 rounded-full bg-light-primary border-2 border-white shadow-md flex items-center justify-center">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                  </span>
+                  <span
+                    className={`absolute whitespace-nowrap px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] leading-tight shadow-md ${getLabelPositionClasses(
+                      COLOMBO_HUB.labelAlign
+                    )}`}
+                  >
+                    Colombo
+                  </span>
+                </div>
+              </div>
+
+              {/* Selectable Destination Pins */}
+              {PLANNER_DESTINATIONS.map((dest) => {
+                const stop = MAP_STOPS[dest];
+                const orderIdx = selectedDestinations.indexOf(dest);
+                const isSelected = orderIdx !== -1;
+
+                return (
+                  <button
+                    key={dest}
+                    type="button"
+                    onClick={() => toggleDestination(dest)}
+                    aria-pressed={isSelected}
+                    title={isSelected ? `Remove ${dest} from route` : `Add ${dest} to route`}
+                    style={{
+                      left: `${(stop.x / 720) * 100}%`,
+                      top: `${(stop.y / 960) * 100}%`,
+                    }}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 group focus:outline-none ${
+                      isSelected ? 'z-30' : 'z-10 hover:z-20'
+                    }`}
+                  >
+                    <span className="relative flex items-center justify-center">
+                      {isSelected && (
+                        <span className="absolute w-8 h-8 rounded-full bg-light-secondary/30 animate-ping" />
+                      )}
+                      <span
+                        className={
+                          isSelected
+                            ? 'relative w-6 h-6 rounded-full bg-light-secondary text-white border-2 border-white shadow-md flex items-center justify-center font-mono text-[11px] font-bold transition-transform group-hover:scale-110'
+                            : 'relative w-4 h-4 rounded-full bg-white/95 border-2 border-light-tertiary shadow-sm transition-transform group-hover:scale-125 group-hover:border-light-secondary'
+                        }
+                      >
+                        {isSelected ? orderIdx + 1 : null}
+                      </span>
+                      <span
+                        className={`absolute whitespace-nowrap px-2 py-0.5 rounded-full font-label text-[11px] leading-tight shadow transition-all ${getLabelPositionClasses(
+                          stop.labelAlign
+                        )} ${
+                          isSelected
+                            ? 'bg-light-primary text-light-on-primary font-semibold'
+                            : 'bg-white/90 text-light-on-surface border border-warm-sand-border/80 opacity-85 group-hover:opacity-100'
+                        }`}
+                      >
+                        {stop.name}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="flex flex-col gap-2.5">
-            <div className="flex items-center justify-between text-body-sm py-2 border-b border-warm-sand-border">
-              <span className="font-body text-body-md text-light-on-surface">
-                Day 1–3 • Sigiriya &amp; Dambulla
-              </span>
-              <span className="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
-                3h 40m drive
-              </span>
+          {/* Dynamic Leg-by-Leg Itinerary Summary */}
+          {routeLegs.length === 0 ? (
+            <div className="rounded-lg border border-dashed border-warm-sand-border bg-light-surface-container-low px-4 py-4 text-center">
+              <p className="font-body text-body-sm text-light-on-surface-variant">
+                Select any destination chips on the left or click pins on the Sri Lanka map to
+                preview your live route.
+              </p>
             </div>
-            <div className="flex items-center justify-between text-body-sm py-2 border-b border-warm-sand-border">
-              <span className="font-body text-body-md text-light-on-surface">
-                Day 4–6 • Kandy Cultural Capital
-              </span>
-              <span className="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
-                2h 30m drive
-              </span>
+          ) : (
+            <div className="flex flex-col">
+              {routeLegs.map((leg, idx) => (
+                <div
+                  key={leg.stop.id}
+                  className={`flex items-center justify-between gap-2 py-2.5 ${
+                    idx < routeLegs.length - 1 ? 'border-b border-warm-sand-border' : ''
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-light-secondary text-white font-mono text-[11px] font-semibold shrink-0">
+                      {leg.step}
+                    </span>
+                    <span className="font-body text-body-md text-light-on-surface truncate">
+                      {leg.stop.highlight}
+                    </span>
+                  </div>
+                  <span
+                    className={`font-mono text-body-sm tabular-nums shrink-0 ${
+                      leg.durationLabel.includes('Train')
+                        ? 'text-light-tertiary font-semibold'
+                        : 'text-light-on-surface-variant'
+                    }`}
+                  >
+                    {leg.km} km • {leg.durationLabel}
+                  </span>
+                </div>
+              ))}
             </div>
-            <div className="flex items-center justify-between text-body-sm py-2">
-              <span className="font-body text-body-md text-light-on-surface">
-                Day 7–10 • Ella Tea Highlands
-              </span>
-              <span className="font-mono text-mono-md text-light-tertiary tabular-nums">
-                Scenic Train
-              </span>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

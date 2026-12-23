@@ -21,6 +21,16 @@
   font-variation-settings: 'FILL' 1;
 }
 
+@keyframes routeDashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.animate-route-flow {
+  animation: routeDashFlow 1.6s linear infinite;
+}
+
 [hidden] {
   display: none !important;
 }

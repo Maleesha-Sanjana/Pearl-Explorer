@@ -20,8 +20,7 @@ export const POPULAR_DESTINATIONS: DestinationItem[] = [
     description:
       'Iconic Nine Arch Bridge, cloud-forest ridge hikes, and scenic blue-train views.',
     bestSeason: 'Best: Dec – Apr',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAPeTL-vPtlkFFlxROd_P3KaKLWRmOyuclTxez4ISc3_5JHud5G-rwLO797msY_Xh6F6Zy6pg8DlQ4iGVEYrkGNbKPVXVgC1YeomKqoSWYO2n_sB7EBAlS-6KReoBbU7cMCiFXxNScVKIEfxDr7mppZ_gvQ0NlpSgylo0U8lmCc5MdyeACGnRl_MEIePZI8fROs3ysp9Tzd7DekECmEMNptFg3_-OfRgIs9VNoI75UJlwRgcQ',
+    image: '/images/destinations/ella.jpg',
     imageAlt: 'Nine Arch Bridge in Ella surrounded by tea plantations',
   },
   {
@@ -31,8 +30,7 @@ export const POPULAR_DESTINATIONS: DestinationItem[] = [
     description:
       '5th-century UNESCO sky citadel, royal water gardens, and Pidurangala sunrise.',
     bestSeason: 'Best: Jan – Sep',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDOue0nLJsefICdlCOSvKL1-szohVC1h5qRrFMTxUCixGfBjn9cba9qEHegmfJlSrc6tJROtR0R9-HkiBaH_fOO2yUozRr5M9b90_h-VXuWTMoLfpIX6J6QKLKkNMNZxDu19r8sK-zS0iMzq9xdA8ExhfZAFpqIlIgBiQd4obf9cRESp-HrmeXwlpCEdtCAyjPbPTxCfQaiP3xqg8tDIZlynlWhyebRVdSAW349gLGaT7le1Lh5e0X4',
+    image: '/images/destinations/sigiriya.jpg',
     imageAlt: 'Sigiriya Lion Rock ancient fortress above emerald jungle',
   },
   {
@@ -42,8 +40,7 @@ export const POPULAR_DESTINATIONS: DestinationItem[] = [
     description:
       '17th-century Dutch Fort ramparts, boutique galleries, and oceanfront cafés.',
     bestSeason: 'Best: Nov – Apr',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCS6hT_2_etmf35GMN9qmpIHrlhzzMMykIH25-lifqteQOhGNS6DUtjvwXvQBTRxu3H5Ph34RHFAl6UlsipXCY_J7E86hyRlQ_ZbRtjVP0viI2oqKFRwAaBj8VxUGvLRLgoQzNSCxb7ciC5RjjwVV4BJOznt6tJs5N5v7MdgIm2Mn1fKj1e153QXHVscO-Ufe6k9z8xIa-o3019Nj4w2Y9zXYPhHu070ToJYXzXiP1SlwXfvg',
+    image: '/images/destinations/galle.jpg',
     imageAlt: 'Galle Dutch Fort lighthouse and ramparts at sunset',
   },
   {
@@ -53,11 +50,12 @@ export const POPULAR_DESTINATIONS: DestinationItem[] = [
     description:
       'Coconut Tree Hill, turquoise surf coves, and blue whale watching cruises.',
     bestSeason: 'Best: Nov – Apr',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAgbsQN1JAFwzU0OTcAkHmPzlg_OURVp1Csssy8VIHysksqEmWWod2h7FiFf5xW11SRxxC0UOCZ_qbfbRNocIURcqIorBehhz0qi0ZZvdx63lg6zJjfqd1nP_KGY-FVffs3QBOMo-0apooXGG9wp3Fp6tSIcBMS5epStD3EAG4Bp74QA0v64vC0zkG5Q3zPOWJxeSnDQ6jG0ON52BKsTfBD-Jzs9bZSOy_3pHYHp6eJsW92FnLvRg',
+    image: '/images/destinations/mirissa.jpg',
     imageAlt: 'Mirissa Coconut Tree Hill and turquoise bay',
   },
 ];
+
+export const SRI_LANKA_MAP_URL = '/images/sri-lanka-map.jpg';
 
 export const PLANNER_DESTINATIONS = [
   'Sigiriya',
@@ -68,6 +66,110 @@ export const PLANNER_DESTINATIONS = [
   'Mirissa',
   'Trincomalee',
 ] as const;
+
+export interface MapStopInfo {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  lat: number;
+  lng: number;
+  labelAlign?: 'left' | 'right' | 'top' | 'bottom';
+  highlight: string;
+  mode: string;
+}
+
+export const COLOMBO_HUB: MapStopInfo = {
+  id: 'Colombo',
+  name: 'Colombo',
+  x: 182,
+  y: 645,
+  lat: 6.9271,
+  lng: 79.8612,
+  labelAlign: 'left',
+  highlight: 'Bandaranaike Arrival Hub',
+  mode: 'Start',
+};
+
+export const MAP_STOPS: Record<(typeof PLANNER_DESTINATIONS)[number], MapStopInfo> = {
+  Sigiriya: {
+    id: 'Sigiriya',
+    name: 'Sigiriya',
+    x: 362,
+    y: 415,
+    lat: 7.957,
+    lng: 80.7603,
+    labelAlign: 'right',
+    highlight: 'Sigiriya & Dambulla',
+    mode: 'Private SUV',
+  },
+  Kandy: {
+    id: 'Kandy',
+    name: 'Kandy',
+    x: 372,
+    y: 545,
+    lat: 7.2906,
+    lng: 80.6337,
+    labelAlign: 'left',
+    highlight: 'Kandy Cultural Capital',
+    mode: 'Private SUV',
+  },
+  Ella: {
+    id: 'Ella',
+    name: 'Ella',
+    x: 462,
+    y: 625,
+    lat: 6.8667,
+    lng: 81.0466,
+    labelAlign: 'right',
+    highlight: 'Ella Tea Highlands',
+    mode: 'Scenic Train',
+  },
+  Yala: {
+    id: 'Yala',
+    name: 'Yala',
+    x: 518,
+    y: 738,
+    lat: 6.3728,
+    lng: 81.5169,
+    labelAlign: 'right',
+    highlight: 'Yala Leopard Safari',
+    mode: '4x4 Jeep Safari',
+  },
+  Galle: {
+    id: 'Galle',
+    name: 'Galle',
+    x: 258,
+    y: 812,
+    lat: 6.0535,
+    lng: 80.221,
+    labelAlign: 'left',
+    highlight: 'Galle Dutch Fort',
+    mode: 'Coastal Drive',
+  },
+  Mirissa: {
+    id: 'Mirissa',
+    name: 'Mirissa',
+    x: 385,
+    y: 872,
+    lat: 5.9483,
+    lng: 80.4716,
+    labelAlign: 'bottom',
+    highlight: 'Mirissa Whale Bay',
+    mode: 'Coastal Drive',
+  },
+  Trincomalee: {
+    id: 'Trincomalee',
+    name: 'Trincomalee',
+    x: 472,
+    y: 345,
+    lat: 8.5874,
+    lng: 81.2152,
+    labelAlign: 'right',
+    highlight: 'Trincomalee Reefs',
+    mode: 'East Coast Drive',
+  },
+};
 
 export interface TourGuideItem {
   id: string;
