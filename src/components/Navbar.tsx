@@ -1,27 +1,36 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { BRAND_LOGO_URL } from '@/data/landingData';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#top', isActive: true },
-  { label: 'Explore Destinations', href: '#destinations' },
-  { label: 'Plan Your Trip', href: '#trip-planner' },
-  { label: 'Tour Guides', href: '#tour-guides' },
-  { label: 'Hotels', href: '#hotels' },
-  { label: 'Transport', href: '#journey-modules' },
-  { label: 'Safari & Activities', href: '#journey-modules' },
-  { label: 'Festivals', href: '#journey-modules' },
+  { label: 'Home', href: '/' },
+  { label: 'Explore Destinations', href: '/explore-destinations' },
+  { label: 'Plan Your Trip', href: '/#trip-planner' },
+  { label: 'Tour Guides', href: '/#tour-guides' },
+  { label: 'Hotels', href: '/#hotels' },
+  { label: 'Transport', href: '/#journey-modules' },
+  { label: 'Safari & Activities', href: '/#journey-modules' },
+  { label: 'Festivals', href: '/#journey-modules' },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const isRouteActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    if (href.startsWith('/#')) return false;
+    return pathname.startsWith(href);
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-light-surface border-b border-warm-sand-border">
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-2 shrink-0">
+        <Link href="/" className="flex items-center gap-2 shrink-0">
           <Image
             src={BRAND_LOGO_URL}
             alt="Pearl Explorer — Travel Your Own"
@@ -30,27 +39,30 @@ export default function Navbar() {
             priority
             className="h-12 w-auto object-contain"
           />
-        </a>
+        </Link>
 
         <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-5">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className={
-                link.isActive
-                  ? 'font-label text-label-md text-light-primary hover:text-light-secondary transition-colors'
-                  : 'font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors'
-              }
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = isRouteActive(link.href);
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={
+                  active
+                    ? 'font-label text-label-md text-light-primary border-b-2 border-light-primary pb-0.5 transition-colors'
+                    : 'font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors'
+                }
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <a
-            href="#trip-planner"
+          <Link
+            href="/#trip-planner"
             aria-label="My Trip Cart"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 font-label text-label-md hover:opacity-90 transition-opacity"
           >
@@ -61,19 +73,19 @@ export default function Navbar() {
             <span className="font-mono text-label-sm px-1.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
               4
             </span>
-          </a>
-          <a
-            href="#trip-planner"
+          </Link>
+          <Link
+            href="/#trip-planner"
             className="hidden sm:inline-flex font-label text-label-lg text-light-on-surface hover:text-light-primary px-2.5 py-2 transition-colors"
           >
             Sign In
-          </a>
-          <a
-            href="#trip-planner"
+          </Link>
+          <Link
+            href="/#trip-planner"
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
           >
             <span>Get Started</span>
-          </a>
+          </Link>
           <button
             type="button"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
@@ -92,27 +104,30 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="xl:hidden border-t border-warm-sand-border bg-light-surface px-4 py-4">
           <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={
-                  link.isActive
-                    ? 'font-label text-label-lg text-light-primary py-1'
-                    : 'font-label text-label-lg text-light-on-surface py-1'
-                }
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#trip-planner"
+            {NAV_LINKS.map((link) => {
+              const active = isRouteActive(link.href);
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={
+                    active
+                      ? 'font-label text-label-lg text-light-primary py-1'
+                      : 'font-label text-label-lg text-light-on-surface py-1'
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/#trip-planner"
               onClick={() => setMobileMenuOpen(false)}
               className="font-label text-label-lg text-light-on-secondary-container py-1"
             >
               Sign In
-            </a>
+            </Link>
           </nav>
         </div>
       )}

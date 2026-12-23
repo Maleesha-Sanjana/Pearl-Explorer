@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { BRAND_LOGO_URL } from '@/data/landingData';
 
@@ -65,46 +66,46 @@ export default function Footer() {
 
         <div className="md:col-span-2 flex flex-col gap-3">
           <h4 className="font-title text-title-sm text-light-on-primary">Explore</h4>
-          <a
-            href="#destinations"
+          <Link
+            href="/explore-destinations"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Destinations
-          </a>
-          <a
-            href="#trip-planner"
+          </Link>
+          <Link
+            href="/#trip-planner"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Trip Planner
-          </a>
-          <a
-            href="#tour-guides"
+          </Link>
+          <Link
+            href="/#tour-guides"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Tour Guides
-          </a>
-          <a
-            href="#journey-modules"
+          </Link>
+          <Link
+            href="/#journey-modules"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Festivals
-          </a>
+          </Link>
         </div>
 
         <div className="md:col-span-2 flex flex-col gap-3">
           <h4 className="font-title text-title-sm text-light-on-primary">Support</h4>
-          <a
-            href="#journey-modules"
+          <Link
+            href="/#journey-modules"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Visa &amp; Travel Guide
-          </a>
-          <a
-            href="#journey-modules"
+          </Link>
+          <Link
+            href="/#journey-modules"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Airport Transfers
-          </a>
+          </Link>
           <a
             href="mailto:hello@ceylonexplorer.lk"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"

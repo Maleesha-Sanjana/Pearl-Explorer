@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { POPULAR_DESTINATIONS } from '@/data/landingData';
 
 interface PopularDestinationsProps {
@@ -99,12 +100,12 @@ export default function PopularDestinations({
                   <span className="font-label text-label-md text-light-tertiary">
                     {dest.bestSeason}
                   </span>
-                  <a
-                    href="#trip-planner"
+                  <Link
+                    href={`/explore-destinations/${dest.id}`}
                     className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95"
                   >
                     <span>Explore</span>
-                  </a>
+                  </Link>
                 </footer>
               </article>
             ))}
@@ -112,15 +113,15 @@ export default function PopularDestinations({
         )}
 
         <div className="flex justify-center pt-2">
-          <a
-            href="#trip-planner"
+          <Link
+            href="/explore-destinations"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-warm-sand-border bg-light-surface font-label text-label-lg text-light-primary hover:bg-light-surface-dim transition-colors"
           >
             <span>Explore All 8 Destinations</span>
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               arrow_forward
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>
