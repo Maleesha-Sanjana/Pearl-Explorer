@@ -85,6 +85,12 @@ export default function Footer() {
             Tour Guides
           </Link>
           <Link
+            href="/hotels"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            Hotels &amp; Eco-Resorts
+          </Link>
+          <Link
             href="/#journey-modules"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
