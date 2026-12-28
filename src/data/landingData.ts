@@ -492,3 +492,255 @@ export const TESTIMONIALS: TestimonialItem[] = [
       'https://lh3.googleusercontent.com/aida/ALJJyrAJtQ-b0AOQj_u-jO-4EsGSVK6V-Gf5hSIu8krYuViREFNluTkReKsBqQQOhGht4pRa-ZbcKHu62rX8ky-tPW5EFRetZIu6Aiw63_DQD-K903OGk7Ujh4Xk4e5kYIE7b--_trtc8loKsBWftXrgQzq9fMKVw-ZzWs74IfMeKLZLdqDq_JPYqmdZFCaTfUydFEeGxNAOiKP3mLpMZFXp8fKUDxBn49lKRfK8AaQ1wcf0SoZNqVGdWtznJ4jJWA',
   },
 ];
+
+export type TransportCategory =
+  | 'All Fleet & Transfers'
+  | 'Private Vehicles'
+  | 'Airport Transfers'
+  | 'Scenic Rail & Tuk-Tuk'
+  | 'Chauffeur Packages';
+
+export interface TransportOptionItem {
+  id: string;
+  category: Exclude<TransportCategory, 'All Fleet & Transfers'>;
+  eyebrow: string;
+  eyebrowTone: 'secondary' | 'tertiary';
+  title: string;
+  description: string;
+  priceLabel: string;
+  priceUnit: string;
+  ctaLabel: string;
+  image?: string;
+  imageAlt?: string;
+  icon?: string;
+  iconTone?: 'secondary' | 'tertiary';
+  specs: string[];
+}
+
+export const TRANSPORT_OPTIONS: TransportOptionItem[] = [
+  {
+    id: 'toyota-prado-suv',
+    category: 'Private Vehicles',
+    eyebrow: 'Private SUV + Driver',
+    eyebrowTone: 'secondary',
+    title: 'Toyota Prado / Hybrid Sedan',
+    description: 'Up to 3 passengers • 3 suitcases • Driver: Nimal S. (4.9★)',
+    priceLabel: '$65',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Car',
+    image: '/images/transport/coastal-suv.jpg',
+    imageAlt: 'Silver SUV cruising along a palm-fringed southern Sri Lanka coastal highway',
+    specs: ['Dual-Zone A/C', 'Highway Tolls Included', 'Child Seat Available'],
+  },
+  {
+    id: 'toyota-kdh-van',
+    category: 'Private Vehicles',
+    eyebrow: 'Luxury Van + Driver',
+    eyebrowTone: 'secondary',
+    title: 'Toyota KDH High-Roof Van',
+    description: 'Up to 8 passengers • Wi-Fi • Driver: Ruwan K. (4.95★)',
+    priceLabel: '$85',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Van',
+    image: '/images/transport/highland-kdh-van.jpg',
+    imageAlt: 'White Toyota KDH high-roof van driving through emerald green Sri Lankan tea hills',
+    specs: ['Reclining Captain Seats', '4G Onboard Wi-Fi', 'Ample Luggage Bay'],
+  },
+  {
+    id: 'bandaranaike-express',
+    category: 'Airport Transfers',
+    eyebrow: 'CMB Airport Pickup',
+    eyebrowTone: 'secondary',
+    title: 'Bandaranaike Express',
+    description:
+      '24/7 flight tracking, meet & greet at arrivals, direct to Colombo, Galle, or Kandy.',
+    priceLabel: 'From $38',
+    priceUnit: '',
+    ctaLabel: 'Reserve',
+    icon: 'flight_land',
+    iconTone: 'secondary',
+    specs: ['90-Min Free Wait', 'Name Board Greeting', 'Expressway Tolls Included'],
+  },
+  {
+    id: 'multi-day-chauffeur',
+    category: 'Chauffeur Packages',
+    eyebrow: 'Dedicated Chauffeur',
+    eyebrowTone: 'tertiary',
+    title: 'Multi-Day Private Driver',
+    description:
+      'SLTDA-certified chauffeur-guide for full island loops with flexible daily stops.',
+    priceLabel: '$75',
+    priceUnit: '/ day',
+    ctaLabel: 'Select',
+    icon: 'directions_car',
+    iconTone: 'tertiary',
+    specs: ['Driver Stay Covered', 'Unlimited Loop km', 'English / German / French'],
+  },
+  {
+    id: 'kandy-ella-blue-train',
+    category: 'Scenic Rail & Tuk-Tuk',
+    eyebrow: 'Scenic Highland Rail',
+    eyebrowTone: 'tertiary',
+    title: 'Kandy → Ella Blue Train (1st Class)',
+    description:
+      'Guaranteed reserved 1st-class A/C or observation seats with driver luggage transfer to Ella.',
+    priceLabel: '$45',
+    priceUnit: '/ seat',
+    ctaLabel: 'Reserve Seat',
+    image: '/images/transport/scenic-blue-train.jpg',
+    imageAlt: 'Blue Sri Lankan scenic train crossing a stone viaduct bridge in misty tea country',
+    specs: ['Guaranteed Window Seat', 'Station Drop & Pickup', 'Luggage Driven Ahead'],
+  },
+  {
+    id: 'coastal-tuktuk-hire',
+    category: 'Scenic Rail & Tuk-Tuk',
+    eyebrow: 'Local Short-Hop • Galle & Ella',
+    eyebrowTone: 'secondary',
+    title: 'Bajaj Tuk-Tuk (Driver or Self-Drive)',
+    description:
+      'Hop between hidden southern coves, cafes, and Galle Fort ramparts with AAC license help.',
+    priceLabel: '$28',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Tuk-Tuk',
+    image: '/images/transport/sri-lanka-tuktuk.jpg',
+    imageAlt: 'Clean tropical green and yellow Sri Lankan tuk-tuk parked beside coastal palms',
+    specs: ['AAC Permit Support', 'Full Insurance', 'Bluetooth Speaker & Rain Cover'],
+  },
+  {
+    id: 'group-mini-coach',
+    category: 'Private Vehicles',
+    eyebrow: 'Group Family Coach',
+    eyebrowTone: 'secondary',
+    title: '14-Seater Rosa Mini Coach',
+    description:
+      'Spacious A/C coach with separate luggage boot and guide microphone for family retreats.',
+    priceLabel: '$135',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Coach',
+    icon: 'airport_shuttle',
+    iconTone: 'secondary',
+    specs: ['14 Guests + Guide', 'Dedicated Luggage Boot', 'Fuel & Expressways'],
+  },
+  {
+    id: 'domestic-seaplane-hop',
+    category: 'Airport Transfers',
+    eyebrow: 'Domestic Air Taxi',
+    eyebrowTone: 'tertiary',
+    title: 'Cinnamon Air / Seaplane Hop',
+    description:
+      '40-minute scenic floatplane transfers from CMB or Colombo to Kandy, Sigiriya, or Yala.',
+    priceLabel: 'From $195',
+    priceUnit: '/ seat',
+    ctaLabel: 'Check Flights',
+    icon: 'flight_takeoff',
+    iconTone: 'tertiary',
+    specs: ['23 kg Luggage Allowance', 'Lake & Runway Drops', 'Private Ground Link'],
+  },
+];
+
+export interface TransferRouteEstimate {
+  id: string;
+  origin: string;
+  destination: string;
+  distanceKm: number;
+  duration: string;
+  highwayNote: string;
+  sedanFare: number;
+  vanFare: number;
+}
+
+export const AIRPORT_TRANSFER_ROUTES: TransferRouteEstimate[] = [
+  {
+    id: 'cmb-colombo',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Colombo Fort / Galle Face',
+    distanceKm: 34,
+    duration: '45 mins',
+    highwayNote: 'E03 Airport Expressway',
+    sedanFare: 38,
+    vanFare: 48,
+  },
+  {
+    id: 'cmb-galle',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Galle Fort & Unawatuna',
+    distanceKm: 154,
+    duration: '2h 15m',
+    highwayNote: 'Southern Expressway (E01)',
+    sedanFare: 88,
+    vanFare: 112,
+  },
+  {
+    id: 'cmb-kandy',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Kandy Cultural Capital',
+    distanceKm: 105,
+    duration: '2h 50m',
+    highwayNote: 'Central Expressway (E04)',
+    sedanFare: 72,
+    vanFare: 92,
+  },
+  {
+    id: 'cmb-sigiriya',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Sigiriya & Dambulla',
+    distanceKm: 148,
+    duration: '3h 30m',
+    highwayNote: 'Central Expressway via Kurunegala',
+    sedanFare: 84,
+    vanFare: 108,
+  },
+  {
+    id: 'cmb-ella',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Ella Tea Highlands',
+    distanceKm: 228,
+    duration: '5h 30m',
+    highwayNote: 'Scenic Hill-Country Ascent',
+    sedanFare: 125,
+    vanFare: 155,
+  },
+  {
+    id: 'kandy-ella-luggage',
+    origin: 'Kandy Station',
+    destination: 'Ella Hotels (Luggage Transfer)',
+    distanceKm: 138,
+    duration: '4h 10m',
+    highwayNote: 'Wait at Ella Station for Blue Train',
+    sedanFare: 68,
+    vanFare: 85,
+  },
+  {
+    id: 'galle-yala',
+    origin: 'Galle / Weligama',
+    destination: 'Yala National Park Gate',
+    distanceKm: 146,
+    duration: '2h 30m',
+    highwayNote: 'Southern Expressway Extension',
+    sedanFare: 82,
+    vanFare: 104,
+  },
+];
+
+export const TRANSPORT_GUARANTEES = [
+  {
+    icon: 'local_gas_station',
+    title: 'Fuel & Expressways Included',
+    detail: 'All E01–E04 highway tolls, fuel, and parking fees are bundled in your upfront quote.',
+  },
+  {
+    icon: 'verified_user',
+    title: 'SLTDA-Verified Chauffeurs',
+    detail: 'English-speaking, background-checked drivers rated 4.9★+ by international travelers.',
+  },
+  {
+    icon: 'luggage',
+    title: 'Train-Day Luggage Relay',
+    detail: 'Ride the Kandy → Ella scenic train light while your driver carries bags to your hotel.',
+  },
+  {
+    icon: 'flight_land',
+    title: 'Live Flight Monitoring',
+    detail: 'Free 90-minute arrival wait at CMB with 24/7 WhatsApp & emergency dispatch backup.',
+  },
+];
