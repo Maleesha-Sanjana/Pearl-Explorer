@@ -193,7 +193,12 @@ export default function TripPlannerPageClient() {
                 />
                 <div>
                   <h3 className="font-title text-title-md text-light-on-surface">
-                    {COLLABORATING_GUIDE.name}
+                    <Link
+                      href="/tour-guides/rohan"
+                      className="hover:text-light-secondary transition-colors"
+                    >
+                      {COLLABORATING_GUIDE.name}
+                    </Link>
                   </h3>
                   <p className="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">
                     <span className="tabular-nums">{COLLABORATING_GUIDE.rating}</span>

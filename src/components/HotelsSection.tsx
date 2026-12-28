@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { HOTELS } from '@/data/landingData';
 
@@ -42,13 +43,25 @@ export default function HotelsSection() {
   return (
     <section id="hotels" className="py-16 md:py-20 bg-light-surface-dim border-y border-warm-sand-border">
       <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-8">
-        <div className="flex flex-col gap-2 max-w-2xl">
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
-            Handpicked Hotels &amp; Eco-Resorts
-          </h2>
-          <p className="font-body text-body-lg text-light-on-surface-variant">
-            Filter by location, accommodation type, price, or guest rating with instant confirmation.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Handpicked Hotels &amp; Eco-Resorts
+            </h2>
+            <p className="font-body text-body-lg text-light-on-surface-variant">
+              Filter by location, accommodation type, price, or guest rating with instant
+              confirmation.
+            </p>
+          </div>
+          <Link
+            href="/hotels"
+            className="inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-secondary-container hover:text-light-primary transition-colors self-start md:self-auto"
+          >
+            <span>Explore all {HOTELS.length} stays</span>
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              arrow_forward
+            </span>
+          </Link>
         </div>
 
         {/* Hotel Filters Bar */}
@@ -63,6 +76,7 @@ export default function HotelsSection() {
             <option>Weligama &amp; Galle</option>
             <option>Ella Highlands</option>
             <option>Sigiriya &amp; Kandy</option>
+            <option>Yala &amp; South Coast</option>
           </select>
           <select
             aria-label="Filter by accommodation type"
@@ -74,6 +88,8 @@ export default function HotelsSection() {
             <option>Luxury Beach Resort</option>
             <option>Boutique Eco-Lodge</option>
             <option>Heritage Manor</option>
+            <option>Luxury Eco-Resort</option>
+            <option>Safari Tented Camp</option>
           </select>
           <select
             aria-label="Filter by price"
@@ -124,7 +140,7 @@ export default function HotelsSection() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {filteredHotels.map((hotel) => {
+            {filteredHotels.slice(0, 3).map((hotel) => {
               const isBooked = bookedHotelId === hotel.id;
               return (
                 <article

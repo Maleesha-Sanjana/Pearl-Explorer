@@ -100,7 +100,7 @@ export default function TourGuidesSection() {
 
               <footer className="grid grid-cols-2 gap-3">
                 <Link
-                  href="/tour-guides"
+                  href={`/tour-guides/${guide.id}`}
                   className="inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors"
                 >
                   <span>View Profile</span>

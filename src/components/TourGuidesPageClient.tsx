@@ -6,7 +6,7 @@ import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
 import GuideAvatar from '@/components/GuideAvatar';
 import Navbar from '@/components/Navbar';
-import { TOUR_GUIDES, TourGuideItem } from '@/data/landingData';
+import { TOUR_GUIDES } from '@/data/landingData';
 
 export default function TourGuidesPageClient() {
   const [languageFilter, setLanguageFilter] = useState('All Languages');
@@ -17,7 +17,6 @@ export default function TourGuidesPageClient() {
     specialty: 'All Specializations',
     availability: 'Available Any Date',
   });
-  const [selectedGuide, setSelectedGuide] = useState<TourGuideItem | null>(null);
   const [bookedGuideIds, setBookedGuideIds] = useState<string[]>([]);
   const [aiChatOpen, setAiChatOpen] = useState(false);
 
@@ -248,13 +247,12 @@ export default function TourGuidesPageClient() {
                       </div>
 
                       <footer className="grid grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedGuide(guide)}
+                        <Link
+                          href={`/tour-guides/${guide.id}`}
                           className="inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors"
                         >
                           <span>View Profile</span>
-                        </button>
+                        </Link>
                         <button
                           type="button"
                           onClick={() => toggleBookGuide(guide.id)}
@@ -275,95 +273,6 @@ export default function TourGuidesPageClient() {
           </div>
         </section>
       </main>
-
-      {/* Guide Profile Modal */}
-      {selectedGuide && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedGuide.name} profile`}
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
-        >
-          <div className="bg-light-surface rounded-xl border border-warm-sand-border max-w-lg w-full p-6 shadow-md flex flex-col gap-5">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <GuideAvatar
-                  src={selectedGuide.image}
-                  alt={selectedGuide.imageAlt}
-                  name={selectedGuide.name}
-                  size={68}
-                  className="w-16 h-16"
-                />
-                <div>
-                  <span className="font-mono text-label-sm text-light-tertiary">
-                    {selectedGuide.licenseId}
-                  </span>
-                  <h2 className="font-headline text-headline-sm text-light-on-surface">
-                    {selectedGuide.name}
-                  </h2>
-                  <p className="font-body text-body-sm text-light-on-secondary-container">
-                    {selectedGuide.specialty}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                aria-label="Close guide profile"
-                onClick={() => setSelectedGuide(null)}
-                className="w-8 h-8 rounded-full border border-warm-sand-border flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            </div>
-
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              {selectedGuide.bio}
-            </p>
-
-            <div className="grid grid-cols-3 gap-3 rounded-lg bg-light-surface-container-low border border-warm-sand-border p-3.5 text-center">
-              <div>
-                <div className="font-label text-label-sm text-light-on-surface-variant">Rating</div>
-                <div className="font-mono text-mono-md text-light-on-surface tabular-nums">
-                  {selectedGuide.rating} ★
-                </div>
-              </div>
-              <div>
-                <div className="font-label text-label-sm text-light-on-surface-variant">Trips</div>
-                <div className="font-mono text-mono-md text-light-on-surface tabular-nums">
-                  {selectedGuide.tripsCount}
-                </div>
-              </div>
-              <div>
-                <div className="font-label text-label-sm text-light-on-surface-variant">Rate</div>
-                <div className="font-mono text-mono-md text-light-primary tabular-nums">
-                  ${selectedGuide.ratePerDay}/d
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-end gap-3">
-              <Link
-                href="/trip-planner"
-                className="px-5 py-2.5 rounded-full border border-warm-sand-border font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low"
-              >
-                Co-Create Itinerary
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  toggleBookGuide(selectedGuide.id);
-                  setSelectedGuide(null);
-                }}
-                className="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95"
-              >
-                {bookedGuideIds.includes(selectedGuide.id) ? 'Booked ✓' : 'Book Guide'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       <Footer />
       <AiAssistantWidget isOpen={aiChatOpen} onToggle={setAiChatOpen} />
