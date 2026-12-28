@@ -91,6 +91,12 @@ export default function Footer() {
             Hotels &amp; Eco-Resorts
           </Link>
           <Link
+            href="/safari-activities"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            Safari &amp; Activities
+          </Link>
+          <Link
             href="/#journey-modules"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >

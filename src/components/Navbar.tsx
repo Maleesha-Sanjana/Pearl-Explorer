@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { label: 'Tour Guides', href: '/tour-guides' },
   { label: 'Hotels', href: '/hotels' },
   { label: 'Transport', href: '/transport' },
-  { label: 'Safari & Activities', href: '/#journey-modules' },
+  { label: 'Safari & Activities', href: '/safari-activities' },
   { label: 'Festivals', href: '/#journey-modules' },
 ];
 

@@ -744,3 +744,142 @@ export const TRANSPORT_GUARANTEES = [
     detail: 'Free 90-minute arrival wait at CMB with 24/7 WhatsApp & emergency dispatch backup.',
   },
 ];
+
+export type SafariActivityCategory =
+  | 'All Adventures'
+  | 'Wildlife Safaris'
+  | 'Ocean & Reef'
+  | 'Highlands & Waterfalls'
+  | 'Culture & Workshops';
+
+export interface SafariActivityItem {
+  id: string;
+  category: Exclude<SafariActivityCategory, 'All Adventures'>;
+  meta: string;
+  title: string;
+  description: string;
+  price: number;
+  bestMonths: string;
+  includes: string;
+  image?: string;
+  imageAlt?: string;
+  icon?: string;
+  iconTone?: 'tertiary' | 'secondary' | 'amber';
+}
+
+export const SAFARI_ACTIVITIES: SafariActivityItem[] = [
+  {
+    id: 'yala-leopard-safari',
+    category: 'Wildlife Safaris',
+    meta: 'Yala • 6 Hours',
+    title: 'Yala Leopard Safari',
+    description: 'Private 4x4 dawn tracking in Block 1.',
+    price: 95,
+    bestMonths: 'Feb – Jul (Dry Season)',
+    includes: '4x4 Jeep • Tracker • Park Entry Permits',
+    image: '/images/activities/yala-leopard-safari.jpg',
+    imageAlt: 'Sri Lankan leopard resting on a sunlit granite boulder in Yala National Park',
+  },
+  {
+    id: 'minneriya-elephant-safari',
+    category: 'Wildlife Safaris',
+    meta: 'Minneriya • 4 Hours',
+    title: 'Minneriya Elephant Safari',
+    description: 'Witness wild elephant herds by the reservoir.',
+    price: 80,
+    bestMonths: 'Jun – Oct (The Gathering)',
+    includes: 'Private 4x4 • Naturalist • Bottled Water',
+    image: '/images/activities/minneriya-elephant-safari.jpg',
+    imageAlt: 'Wild Asian elephant herd beside Minneriya reservoir at sunset',
+  },
+  {
+    id: 'mirissa-whale-watching',
+    category: 'Ocean & Reef',
+    meta: 'Mirissa • 4.5 Hours',
+    title: 'Whale Watching',
+    description: 'Eco-certified boat to spot blue whales & dolphins.',
+    price: 65,
+    bestMonths: 'Nov – Apr (Calm South Sea)',
+    includes: 'WDC-Compliant Catamaran • Light Breakfast',
+    image: '/images/activities/mirissa-whale-watching.jpg',
+    imageAlt: 'Blue whale tail fluke splashing in deep turquoise ocean off Mirissa',
+  },
+  {
+    id: 'udawalawe-safari',
+    category: 'Wildlife Safaris',
+    meta: 'Udawalawe • 4 Hours',
+    title: 'Udawalawe Safari',
+    description: 'Guaranteed elephant sightings & Transit Home visit.',
+    price: 75,
+    bestMonths: 'Year-Round',
+    includes: 'Morning or Afternoon 4x4 • Park Tickets',
+    icon: 'pets',
+    iconTone: 'tertiary',
+  },
+  {
+    id: 'highland-hiking',
+    category: 'Highlands & Waterfalls',
+    meta: 'Knuckles & Ella • Full Day',
+    title: 'Highland Hiking',
+    description: 'Guided cloud-forest & Ella Rock ridge treks.',
+    price: 45,
+    bestMonths: 'Jan – Sep',
+    includes: 'Certified Trekker • Trail Picnic Lunch',
+    icon: 'hiking',
+    iconTone: 'tertiary',
+  },
+  {
+    id: 'waterfall-adventures',
+    category: 'Highlands & Waterfalls',
+    meta: 'Diyaluma • Half Day',
+    title: 'Waterfall Adventures',
+    description: 'Upper Diyaluma infinity pools & canyon swims.',
+    price: 50,
+    bestMonths: 'Dec – Aug',
+    includes: 'Local Guide • Safety Gear • Transfers',
+    icon: 'waves',
+    iconTone: 'amber',
+  },
+  {
+    id: 'coral-reef-snorkeling',
+    category: 'Ocean & Reef',
+    meta: 'Pigeon Island • 3 Hours',
+    title: 'Coral Reef Snorkeling',
+    description: 'Swim with sea turtles & reef sharks in Trincomalee.',
+    price: 40,
+    bestMonths: 'May – Oct (East Coast)',
+    includes: 'Boat Transfer • Snorkel Gear • Marine Permit',
+    icon: 'scuba_diving',
+    iconTone: 'secondary',
+  },
+  {
+    id: 'cultural-experiences',
+    category: 'Culture & Workshops',
+    meta: 'Kandy & Galle • 3 Hours',
+    title: 'Cultural Experiences',
+    description: 'Village cooking classes, tea plucking & craft workshops.',
+    price: 35,
+    bestMonths: 'Year-Round',
+    includes: 'Host Family Kitchen • Fresh Clay-Pot Lunch',
+    icon: 'restaurant',
+    iconTone: 'amber',
+  },
+];
+
+export const SAFARI_SEASONAL_TIPS = [
+  {
+    season: 'Nov – Apr • South & West Monsoon Calm',
+    badge: 'Winter / Spring Peak',
+    highlights: 'Best for Mirissa Blue Whales, Yala Block 1 dry trails, and Diyaluma canyon pools.',
+  },
+  {
+    season: 'May – Oct • East & Cultural Triangle Peak',
+    badge: 'Summer Gathering',
+    highlights: 'Peak Minneriya Elephant Gathering (150+ elephants) & calm Trincomalee Pigeon Island reefs.',
+  },
+  {
+    season: 'Year-Round • Low-Impact Ethical Charter',
+    badge: 'SLTDA Certified',
+    highlights: 'All safaris follow strict jeep-spacing rules, park naturalists, and zero elephant-riding pledges.',
+  },
+];
