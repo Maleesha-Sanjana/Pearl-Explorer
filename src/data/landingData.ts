@@ -171,8 +171,22 @@ export const MAP_STOPS: Record<(typeof PLANNER_DESTINATIONS)[number], MapStopInf
   },
 };
 
+export interface GuideReviewItem {
+  reviewer: string;
+  country: string;
+  rating: string;
+  tripTag: string;
+  comment: string;
+}
+
+export interface GuideChatMessage {
+  sender: 'guide' | 'user';
+  text: string;
+}
+
 export interface TourGuideItem {
   id: string;
+  firstName: string;
   name: string;
   specialty: string;
   specialtyTone: 'secondary' | 'tertiary';
@@ -183,7 +197,11 @@ export interface TourGuideItem {
   availability: string;
   ratePerDay: number;
   bio: string;
+  aboutLong: string;
   licenseId: string;
+  licenseBadge: string;
+  reviews: GuideReviewItem[];
+  initialChat: GuideChatMessage[];
   image: string;
   imageAlt: string;
 }
@@ -191,6 +209,7 @@ export interface TourGuideItem {
 export const TOUR_GUIDES: TourGuideItem[] = [
   {
     id: 'rohan',
+    firstName: 'Rohan',
     name: 'Rohan Perera',
     specialty: 'Cultural Triangle & Highlands',
     specialtyTone: 'secondary',
@@ -201,13 +220,45 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     availability: 'Available Jan – Mar',
     ratePerDay: 65,
     bio: 'Archaeology graduate specializing in Sigiriya, Polonnaruwa, and scenic Kandy–Ella rail routes.',
+    aboutLong:
+      "An archaeology graduate from the University of Peradeniya, Rohan specializes in bringing Sri Lanka's ancient kingdoms, Buddhist heritage, and scenic hill-country train journeys to life for international travelers.",
     licenseId: 'SLTDA-NTG-2184',
+    licenseBadge: 'SLTDA National Guide #NG-1402',
+    reviews: [
+      {
+        reviewer: 'Clara Lindqvist',
+        country: 'Sweden',
+        rating: '5.0',
+        tripTag: '12-Day Loop',
+        comment:
+          '"Collaborating with Rohan on our itinerary before leaving Stockholm made every train connection, Sigiriya sunrise climb, and temple visit effortless."',
+      },
+      {
+        reviewer: 'Lukas Weber',
+        country: 'Germany',
+        rating: '4.9',
+        tripTag: '8-Day Cultural Route',
+        comment:
+          '"Having a German-speaking archaeologist explain Polonnaruwa and Dambulla cave murals transformed every stop into an unforgettable story."',
+      },
+    ],
+    initialChat: [
+      {
+        sender: 'guide',
+        text: 'Ayubowan Clara! I saw your Jan 14–26 dates. Shall we schedule Sigiriya on Day 2 morning and take the 08:47 scenic train from Kandy to Ella?',
+      },
+      {
+        sender: 'user',
+        text: 'Yes please! Can we also add a spice garden lunch near Matale?',
+      },
+    ],
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrA3hso4kVrEjZedapcXXgxp_V2cs67wpBlE59LWsLsDW_pLh50gTr_kaWztS4C9T3FHZ6MGC7tl16qdH-qGG4ZHEi3qpUxaVtBh1_88EwhVJFQZF5tCHE9lFw-ncxIbXAv2LA_n1ZN46KGcUoaajHn0CdErPdaHBihpqoGBftwGx53RPLVmhW4AQvzpT4sX-60cB0VAHtxvLJDmZcJQ0bHh2YgmtQXVdhasdQtlZpCiavnSJR2J',
     imageAlt: 'Rohan Perera, Sri Lankan Tour Guide',
   },
   {
     id: 'amaya',
+    firstName: 'Amaya',
     name: 'Amaya Wickramasinghe',
     specialty: 'Heritage, Tea & Gastronomy',
     specialtyTone: 'secondary',
@@ -218,13 +269,45 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     availability: 'Available Now',
     ratePerDay: 70,
     bio: 'Culinary storyteller curating spice garden visits, Galle Fort walks, and Nuwara Eliya tea tastings.',
+    aboutLong:
+      'A heritage storyteller and culinary researcher from Galle, Amaya curates intimate village kitchen tastings, historic Dutch Fort walks, and single-origin Ceylon tea estate experiences across the hill country and southern coast.',
     licenseId: 'SLTDA-NTG-3041',
+    licenseBadge: 'SLTDA National Guide #NG-3041',
+    reviews: [
+      {
+        reviewer: 'Yuki Takahashi',
+        country: 'Japan',
+        rating: '5.0',
+        tripTag: '9-Day Tea & Coast',
+        comment:
+          '"Amaya introduced us to family-run clay-pot kitchens in Kandy and private tea tastings in Nuwara Eliya that we would never have found alone."',
+      },
+      {
+        reviewer: 'Claire Moreau',
+        country: 'France',
+        rating: '5.0',
+        tripTag: '10-Day Heritage Tour',
+        comment:
+          '"Her French commentary along Galle Fort ramparts and spice estates made our family honeymoon seamless and deeply authentic."',
+      },
+    ],
+    initialChat: [
+      {
+        sender: 'guide',
+        text: 'Ayubowan! Would you like to include a private Silver Tips tea tasting in Nuwara Eliya before we take the afternoon train into Ella?',
+      },
+      {
+        sender: 'user',
+        text: 'That sounds wonderful — plus a sunset walking tour inside Galle Fort!',
+      },
+    ],
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrBcX5d1k30zxh37fhswWm8TnQZn1Jc4hhoXirTdhhMR1FPcGJfMtuV7jodJ4u7Yk8Qj-gcVSFF4EqiHknAYr-rzvWJm0DJLEu-unGySQNP2ubtx4zKOUnND4npX1kX9Cw_IK0s1WrB0KmnQ8laAm1nWjGXhMS8PQMOXzdEF7wBddBmmMk2mI172Z2UcFZuk3i5Kj1Zyjvzlg3EP4pY0BISqiRjxs03uaMG8IWWkeFmZJHk4uF-K',
     imageAlt: 'Amaya Wickramasinghe, Sri Lankan Tour Guide',
   },
   {
     id: 'kasun',
+    firstName: 'Kasun',
     name: 'Kasun Jayawardena',
     specialty: 'Wildlife Safari & Photography',
     specialtyTone: 'tertiary',
@@ -235,12 +318,47 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     availability: 'Available Feb – Apr',
     ratePerDay: 80,
     bio: 'Certified naturalist guiding ethical leopard safaris in Yala, Minneriya, and Wilpattu National Parks.',
+    aboutLong:
+      "A certified wildlife naturalist and conservation photographer with 14 years across Sri Lanka's national parks, Kasun leads uncrowded dawn leopard tracking in Yala, elephant gatherings in Minneriya, and blue whale expeditions off Mirissa.",
     licenseId: 'SLTDA-NTG-1659',
+    licenseBadge: 'SLTDA Wildlife Specialist #WG-1659',
+    reviews: [
+      {
+        reviewer: 'Liam Henderson',
+        country: 'Australia',
+        rating: '5.0',
+        tripTag: 'Family Safari Trip',
+        comment:
+          '"Kasun knew every quiet river track in Yala — we spotted two wild leopards and a sloth bear far away from the main jeep crowds."',
+      },
+      {
+        reviewer: 'Kenji Sato',
+        country: 'Japan',
+        rating: '4.9',
+        tripTag: '7-Day Photo Safari',
+        comment:
+          '"His patience with golden-hour positioning and Japanese bird-life explanations helped me capture my best wildlife shots ever."',
+      },
+    ],
+    initialChat: [
+      {
+        sender: 'guide',
+        text: 'Ayubowan! For Yala, I recommend a 05:30 AM entry via Palatupana gate into Block 1, followed by coastal lagoon tracks at golden hour.',
+      },
+      {
+        sender: 'user',
+        text: 'Great — can we combine Yala with a morning whale cruise in Mirissa?',
+      },
+    ],
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrBl9HOSwH6YsxaP6oPSJbZh0OEfoDpG1KiQFK9reA0wVpTAfZujIt881cY6QYm8r1hFYR-RycPraVXMs4L4FKyoK0md8Oo49b1gwfT1zUp_froorTP5LOROco7_0rIyt2ktCKRIzFM5_2zMIobM1cnRdYy3d_aojAr9va5wb4wjCC4G11FuOODvmBv_5vIeV-mIZoZdoIGq6p4mE9dAvwy8YzeuFGFMlgZw8bNT4An-AEpBWgxo',
     imageAlt: 'Kasun Jayawardena, Wildlife Safari Specialist',
   },
 ];
+
+export function getTourGuideBySlug(slug: string): TourGuideItem | undefined {
+  return TOUR_GUIDES.find((guide) => guide.id === slug);
+}
 
 export interface HotelItem {
   id: string;
