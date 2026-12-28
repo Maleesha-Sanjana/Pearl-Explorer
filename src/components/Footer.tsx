@@ -79,6 +79,12 @@ export default function Footer() {
             Trip Planner
           </Link>
           <Link
+            href="/trip-cart"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            My Trip Cart
+          </Link>
+          <Link
             href="/tour-guides"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >

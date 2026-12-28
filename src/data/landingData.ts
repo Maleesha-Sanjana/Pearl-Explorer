@@ -883,3 +883,68 @@ export const SAFARI_SEASONAL_TIPS = [
     highlights: 'All safaris follow strict jeep-spacing rules, park naturalists, and zero elephant-riding pledges.',
   },
 ];
+
+export interface TripCartBookingItem {
+  id: string;
+  category: 'Hotel Stay' | 'Tour Guide' | 'Private Transport' | 'Safari & Activity';
+  categoryTone: 'amber' | 'teal';
+  dateMeta: string;
+  title: string;
+  subtitle: string;
+  price: number;
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
+export const INITIAL_TRIP_CART_ITEMS: TripCartBookingItem[] = [
+  {
+    id: 'cart-cape-weligama',
+    category: 'Hotel Stay',
+    categoryTone: 'amber',
+    dateMeta: 'Jan 18 – Jan 21 (3 nights)',
+    title: 'Cape Weligama Cliff Villas',
+    subtitle: 'Ocean Cliff Villa • Daily Breakfast & Airport Pickup Included',
+    price: 960,
+    image: '/images/hotels/cape-weligama.jpg',
+    imageAlt: 'Cape Weligama cliffside infinity pool villa in Sri Lanka',
+    href: '/hotels',
+  },
+  {
+    id: 'cart-rohan-perera',
+    category: 'Tour Guide',
+    categoryTone: 'teal',
+    dateMeta: 'Jan 14 – Jan 21 (8 days)',
+    title: 'Rohan Perera — Licensed Specialist',
+    subtitle: 'Cultural Triangle & Highlands • English & German • $65 / day',
+    price: 520,
+    image:
+      'https://lh3.googleusercontent.com/aida/ALJJyrA3hso4kVrEjZedapcXXgxp_V2cs67wpBlE59LWsLsDW_pLh50gTr_kaWztS4C9T3FHZ6MGC7tl16qdH-qGG4ZHEi3qpUxaVtBh1_88EwhVJFQZF5tCHE9lFw-ncxIbXAv2LA_n1ZN46KGcUoaajHn0CdErPdaHBihpqoGBftwGx53RPLVmhW4AQvzpT4sX-60cB0VAHtxvLJDmZcJQ0bHh2YgmtQXVdhasdQtlZpCiavnSJR2J',
+    imageAlt: 'Rohan Perera, SLTDA-licensed Sri Lankan tour guide',
+    href: '/tour-guides/rohan',
+  },
+  {
+    id: 'cart-toyota-prado',
+    category: 'Private Transport',
+    categoryTone: 'amber',
+    dateMeta: 'Jan 14 – Jan 26 (12 days)',
+    title: 'Toyota Prado / Hybrid SUV + Chauffeur',
+    subtitle: 'Fuel, Highway Tolls & CMB Airport Transfers Included • $65 / day',
+    price: 780,
+    image: '/images/transport/coastal-suv.jpg',
+    imageAlt: 'Toyota Prado / Hybrid SUV along a Sri Lankan coastal highway',
+    href: '/transport',
+  },
+  {
+    id: 'cart-yala-safari',
+    category: 'Safari & Activity',
+    categoryTone: 'teal',
+    dateMeta: 'Jan 22 • 5 Hours',
+    title: 'Yala Block 1 Dawn Leopard Safari (2 Guests)',
+    subtitle: 'Private 4x4 Jeep, Park Entry Tickets & Naturalist Tracker • $95 / guest',
+    price: 190,
+    image: '/images/activities/yala-leopard-safari.jpg',
+    imageAlt: 'Yala Block 1 leopard resting on a granite rock at dawn',
+    href: '/safari-activities',
+  },
+];
