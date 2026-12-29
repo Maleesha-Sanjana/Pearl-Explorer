@@ -3,8 +3,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { BRAND_LOGO_URL } from '@/data/landingData';
+import { useEffect, useState } from 'react';
+import { BRAND_LOGO_URL, INITIAL_TRIP_CART_ITEMS } from '@/data/landingData';
+import {
+  AUTH_CHANGE_EVENT,
+  AuthUser,
+  CART_CHANGE_EVENT,
+  clearAuthUser,
+  getStoredAuthUser,
+  getStoredTripCart,
+} from '@/lib/tripStore';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -14,12 +22,30 @@ const NAV_LINKS = [
   { label: 'Hotels', href: '/hotels' },
   { label: 'Transport', href: '/transport' },
   { label: 'Safari & Activities', href: '/safari-activities' },
-  { label: 'Festivals', href: '/#journey-modules' },
+  { label: 'Festivals', href: '/festivals' },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(INITIAL_TRIP_CART_ITEMS.length);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+
+  useEffect(() => {
+    const syncState = () => {
+      setCartCount(getStoredTripCart().length);
+      setAuthUser(getStoredAuthUser());
+    };
+    syncState();
+    window.addEventListener(AUTH_CHANGE_EVENT, syncState);
+    window.addEventListener(CART_CHANGE_EVENT, syncState);
+    window.addEventListener('storage', syncState);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncState);
+      window.removeEventListener(CART_CHANGE_EVENT, syncState);
+      window.removeEventListener('storage', syncState);
+    };
+  }, []);
 
   const isRouteActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -71,15 +97,32 @@ export default function Navbar() {
             </span>
             <span className="hidden sm:inline">My Trip</span>
             <span className="font-mono text-label-sm px-1.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
-              4
+              {cartCount}
             </span>
           </Link>
-          <Link
-            href="/trip-planner"
-            className="hidden sm:inline-flex font-label text-label-lg text-light-on-surface hover:text-light-primary px-2.5 py-2 transition-colors"
-          >
-            Sign In
-          </Link>
+
+          {authUser ? (
+            <button
+              type="button"
+              onClick={() => clearAuthUser()}
+              title={`Signed in as ${authUser.email} — click to sign out`}
+              className="hidden sm:inline-flex items-center gap-1.5 font-label text-label-md text-light-tertiary border border-light-tertiary/30 bg-light-tertiary-container/40 px-3 py-2 rounded-full hover:bg-light-tertiary-container transition-colors"
+            >
+              <span className="material-symbols-outlined text-title-sm" aria-hidden="true">
+                account_circle
+              </span>
+              <span>{authUser.name.split(' ')[0]}</span>
+              <span className="text-label-sm text-light-on-surface-variant">• Sign Out</span>
+            </button>
+          ) : (
+            <Link
+              href="/sign-in"
+              className="hidden sm:inline-flex font-label text-label-lg text-light-on-surface hover:text-light-primary px-2.5 py-2 transition-colors"
+            >
+              Sign In
+            </Link>
+          )}
+
           <Link
             href="/trip-planner"
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
@@ -121,13 +164,26 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/#trip-planner"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-label text-label-lg text-light-on-secondary-container py-1"
-            >
-              Sign In
-            </Link>
+            {authUser ? (
+              <button
+                type="button"
+                onClick={() => {
+                  clearAuthUser();
+                  setMobileMenuOpen(false);
+                }}
+                className="text-left font-label text-label-lg text-light-tertiary py-1"
+              >
+                Sign Out ({authUser.name})
+              </button>
+            ) : (
+              <Link
+                href="/sign-in"
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-label text-label-lg text-light-on-secondary-container py-1"
+              >
+                Sign In
+              </Link>
+            )}
           </nav>
         </div>
       )}

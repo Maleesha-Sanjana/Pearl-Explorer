@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
@@ -11,7 +11,9 @@ import {
   TRANSPORT_GUARANTEES,
   TRANSPORT_OPTIONS,
   TransportCategory,
+  TransportOptionItem,
 } from '@/data/landingData';
+import { CART_CHANGE_EVENT, getStoredTripCart, toggleTripCartItem } from '@/lib/tripStore';
 
 const CATEGORIES: TransportCategory[] = [
   'All Fleet & Transfers',
@@ -31,6 +33,21 @@ export default function TransportPageClient() {
   const [pickupDate, setPickupDate] = useState('Jan 14, 2027');
   const [transferReserved, setTransferReserved] = useState<string | null>(null);
 
+  const getCartId = (transportId: string) =>
+    transportId === 'toyota-prado-suv' ? 'cart-toyota-prado' : `transport-${transportId}`;
+
+  useEffect(() => {
+    const syncFromCart = () => {
+      const cartIds = new Set(getStoredTripCart().map((entry) => entry.id));
+      setBookedIds(
+        TRANSPORT_OPTIONS.filter((t) => cartIds.has(getCartId(t.id))).map((t) => t.id),
+      );
+    };
+    syncFromCart();
+    window.addEventListener(CART_CHANGE_EVENT, syncFromCart);
+    return () => window.removeEventListener(CART_CHANGE_EVENT, syncFromCart);
+  }, []);
+
   const filteredOptions = useMemo(() => {
     if (selectedCategory === 'All Fleet & Transfers') return TRANSPORT_OPTIONS;
     return TRANSPORT_OPTIONS.filter((item) => item.category === selectedCategory);
@@ -45,10 +62,23 @@ export default function TransportPageClient() {
 
   const estimatedFare = vehicleClass === 'sedan' ? activeRoute.sedanFare : activeRoute.vanFare;
 
-  const toggleBooked = (id: string) => {
-    setBookedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
+  const toggleBooked = (item: TransportOptionItem) => {
+    const numericRate = Number(item.priceLabel.replace(/[^0-9]/g, '')) || 65;
+    const estimatedPrice = item.priceUnit.includes('day') ? numericRate * 12 : numericRate;
+    const updated = toggleTripCartItem({
+      id: getCartId(item.id),
+      category: 'Private Transport',
+      categoryTone: 'amber',
+      dateMeta: item.priceUnit.includes('day') ? 'Jan 14 – Jan 26 (12 days)' : pickupDate,
+      title: item.title,
+      subtitle: `${item.description} • ${item.priceLabel}${item.priceUnit}`,
+      price: estimatedPrice,
+      image: item.image ?? '/images/transport/coastal-suv.jpg',
+      imageAlt: item.imageAlt ?? item.title,
+      href: '/transport',
+    });
+    const cartIds = new Set(updated.map((entry) => entry.id));
+    setBookedIds(TRANSPORT_OPTIONS.filter((t) => cartIds.has(getCartId(t.id))).map((t) => t.id));
   };
 
   const handleReserveTransfer = () => {
@@ -210,7 +240,7 @@ export default function TransportPageClient() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => toggleBooked(item.id)}
+                        onClick={() => toggleBooked(item)}
                         className={
                           isBooked
                             ? 'px-4 py-2 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md transition-colors shrink-0'

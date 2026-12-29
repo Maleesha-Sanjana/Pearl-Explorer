@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { FormEvent, useMemo, useState } from 'react';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
 import GuideAvatar from '@/components/GuideAvatar';
 import Navbar from '@/components/Navbar';
-import { TOUR_GUIDES } from '@/data/landingData';
+import { TOUR_GUIDES, TourGuideItem } from '@/data/landingData';
+import { CART_CHANGE_EVENT, getStoredTripCart, toggleTripCartItem } from '@/lib/tripStore';
 
 export default function TourGuidesPageClient() {
   const [languageFilter, setLanguageFilter] = useState('All Languages');
@@ -19,6 +20,21 @@ export default function TourGuidesPageClient() {
   });
   const [bookedGuideIds, setBookedGuideIds] = useState<string[]>([]);
   const [aiChatOpen, setAiChatOpen] = useState(false);
+
+  const getCartId = (guideId: string) =>
+    guideId === 'rohan' ? 'cart-rohan-perera' : `guide-${guideId}`;
+
+  useEffect(() => {
+    const syncFromCart = () => {
+      const cartIds = new Set(getStoredTripCart().map((entry) => entry.id));
+      setBookedGuideIds(
+        TOUR_GUIDES.filter((g) => cartIds.has(getCartId(g.id))).map((g) => g.id),
+      );
+    };
+    syncFromCart();
+    window.addEventListener(CART_CHANGE_EVENT, syncFromCart);
+    return () => window.removeEventListener(CART_CHANGE_EVENT, syncFromCart);
+  }, []);
 
   const handleFindGuides = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -53,9 +69,22 @@ export default function TourGuidesPageClient() {
     });
   }, [appliedFilters]);
 
-  const toggleBookGuide = (guideId: string) => {
-    setBookedGuideIds((prev) =>
-      prev.includes(guideId) ? prev.filter((id) => id !== guideId) : [...prev, guideId]
+  const toggleBookGuide = (guide: TourGuideItem) => {
+    const updated = toggleTripCartItem({
+      id: getCartId(guide.id),
+      category: 'Tour Guide',
+      categoryTone: 'teal',
+      dateMeta: 'Jan 14 – Jan 21 (8 days)',
+      title: `${guide.name} — Licensed Specialist`,
+      subtitle: `${guide.specialty} • ${guide.languages} • $${guide.ratePerDay} / day`,
+      price: guide.ratePerDay * 8,
+      image: guide.image,
+      imageAlt: guide.imageAlt,
+      href: `/tour-guides/${guide.id}`,
+    });
+    const cartIds = new Set(updated.map((entry) => entry.id));
+    setBookedGuideIds(
+      TOUR_GUIDES.filter((g) => cartIds.has(getCartId(g.id))).map((g) => g.id),
     );
   };
 
@@ -255,7 +284,7 @@ export default function TourGuidesPageClient() {
                         </Link>
                         <button
                           type="button"
-                          onClick={() => toggleBookGuide(guide.id)}
+                          onClick={() => toggleBookGuide(guide)}
                           className={
                             isBooked
                               ? 'inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md transition-colors'

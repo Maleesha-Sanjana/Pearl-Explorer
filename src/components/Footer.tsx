@@ -103,7 +103,7 @@ export default function Footer() {
             Safari &amp; Activities
           </Link>
           <Link
-            href="/#journey-modules"
+            href="/festivals"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Festivals
@@ -123,6 +123,12 @@ export default function Footer() {
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Airport Transfers &amp; Fleet
+          </Link>
+          <Link
+            href="/sign-in"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            Traveler Sign In
           </Link>
           <a
             href="mailto:hello@ceylonexplorer.lk"

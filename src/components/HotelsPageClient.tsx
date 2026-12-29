@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
-import { HOTELS } from '@/data/landingData';
+import { HOTELS, HotelItem } from '@/data/landingData';
+import { CART_CHANGE_EVENT, getStoredTripCart, toggleTripCartItem } from '@/lib/tripStore';
 
 export default function HotelsPageClient() {
   const [locationFilter, setLocationFilter] = useState('All Locations');
@@ -16,6 +17,21 @@ export default function HotelsPageClient() {
   const [stayDates, setStayDates] = useState('Jan 18 – Jan 21');
   const [bookedHotelIds, setBookedHotelIds] = useState<string[]>([]);
   const [aiChatOpen, setAiChatOpen] = useState(false);
+
+  const getCartId = (hotelId: string) =>
+    hotelId === 'cape-weligama' ? 'cart-cape-weligama' : `hotel-${hotelId}`;
+
+  useEffect(() => {
+    const syncFromCart = () => {
+      const cartIds = new Set(getStoredTripCart().map((entry) => entry.id));
+      setBookedHotelIds(
+        HOTELS.filter((h) => cartIds.has(getCartId(h.id))).map((h) => h.id),
+      );
+    };
+    syncFromCart();
+    window.addEventListener(CART_CHANGE_EVENT, syncFromCart);
+    return () => window.removeEventListener(CART_CHANGE_EVENT, syncFromCart);
+  }, []);
 
   const filteredHotels = useMemo(() => {
     return HOTELS.filter((hotel) => {
@@ -44,10 +60,21 @@ export default function HotelsPageClient() {
     });
   }, [locationFilter, stayTypeFilter, priceFilter, ratingFilter]);
 
-  const toggleBookHotel = (hotelId: string) => {
-    setBookedHotelIds((prev) =>
-      prev.includes(hotelId) ? prev.filter((id) => id !== hotelId) : [...prev, hotelId]
-    );
+  const toggleBookHotel = (hotel: HotelItem) => {
+    const updated = toggleTripCartItem({
+      id: getCartId(hotel.id),
+      category: 'Hotel Stay',
+      categoryTone: 'amber',
+      dateMeta: `${stayDates} (3 nights)`,
+      title: hotel.name,
+      subtitle: `${hotel.stayType} • ${hotel.amenities}`,
+      price: hotel.pricePerNight * 3,
+      image: hotel.image,
+      imageAlt: hotel.imageAlt,
+      href: '/hotels',
+    });
+    const cartIds = new Set(updated.map((entry) => entry.id));
+    setBookedHotelIds(HOTELS.filter((h) => cartIds.has(getCartId(h.id))).map((h) => h.id));
   };
 
   const resetFilters = () => {
@@ -230,7 +257,7 @@ export default function HotelsPageClient() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => toggleBookHotel(hotel.id)}
+                          onClick={() => toggleBookHotel(hotel)}
                           className={
                             isBooked
                               ? 'px-5 py-2 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md transition-colors'

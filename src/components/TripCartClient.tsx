@@ -2,13 +2,31 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { FormEvent, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { FormEvent, useEffect, useMemo, useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import { INITIAL_TRIP_CART_ITEMS, TripCartBookingItem } from '@/data/landingData';
+import {
+  AUTH_CHANGE_EVENT,
+  AuthUser,
+  CART_CHANGE_EVENT,
+  getStoredAuthUser,
+  getStoredTripCart,
+  removeTripCartItem,
+  restoreDefaultTripCart,
+} from '@/lib/tripStore';
 
-function CartThumbnail({ src, alt, fallbackTitle }: { src: string; alt: string; fallbackTitle: string }) {
+function CartThumbnail({
+  src,
+  alt,
+  fallbackTitle,
+}: {
+  src: string;
+  alt: string;
+  fallbackTitle: string;
+}) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError || !src) {
@@ -38,12 +56,37 @@ function CartThumbnail({ src, alt, fallbackTitle }: { src: string; alt: string; 
 }
 
 export default function TripCartClient() {
+  const router = useRouter();
   const [aiChatOpen, setAiChatOpen] = useState(false);
   const [cartItems, setCartItems] = useState<TripCartBookingItem[]>(INITIAL_TRIP_CART_ITEMS);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [hydrated, setHydrated] = useState(false);
   const [travelerName, setTravelerName] = useState('Clara Lindqvist');
   const [travelerEmail, setTravelerEmail] = useState('clara.lindqvist@example.com');
-  const [confirmedRef, setConfirmedRef] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncStore = () => {
+      setCartItems(getStoredTripCart());
+      const storedUser = getStoredAuthUser();
+      setAuthUser(storedUser);
+      if (storedUser) {
+        setTravelerName(storedUser.name);
+        setTravelerEmail(storedUser.email);
+      }
+      setHydrated(true);
+    };
+
+    syncStore();
+    window.addEventListener(AUTH_CHANGE_EVENT, syncStore);
+    window.addEventListener(CART_CHANGE_EVENT, syncStore);
+    window.addEventListener('storage', syncStore);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncStore);
+      window.removeEventListener(CART_CHANGE_EVENT, syncStore);
+      window.removeEventListener('storage', syncStore);
+    };
+  }, []);
 
   const subtotal = useMemo(() => {
     return cartItems.reduce((sum, item) => sum + item.price, 0);
@@ -58,13 +101,11 @@ export default function TripCartClient() {
   const totalUsd = subtotal + serviceFee;
 
   const removeItem = (id: string) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
-    setConfirmedRef(null);
+    setCartItems(removeTripCartItem(id));
   };
 
   const restoreSampleCart = () => {
-    setCartItems(INITIAL_TRIP_CART_ITEMS);
-    setConfirmedRef(null);
+    setCartItems(restoreDefaultTripCart());
     setFormError(null);
   };
 
@@ -74,12 +115,22 @@ export default function TripCartClient() {
       setFormError('Please add at least one booking before confirming.');
       return;
     }
+    if (!authUser) {
+      setFormError('Please sign in first to confirm and pay for your booking.');
+      return;
+    }
     if (!travelerName.trim() || !travelerEmail.trim() || !travelerEmail.includes('@')) {
       setFormError('Please enter a valid lead traveler name and email address.');
       return;
     }
     setFormError(null);
-    setConfirmedRef('PE-2027-8492');
+    const params = new URLSearchParams({
+      ref: 'PE-2027-8841',
+      name: travelerName.trim(),
+      total: String(totalUsd),
+      items: cartItems.map((item) => item.id).join(','),
+    });
+    router.push(`/booking-confirmation?${params.toString()}`);
   };
 
   return (
@@ -226,9 +277,38 @@ export default function TripCartClient() {
 
             {/* Right Column: Booking & Payment Summary */}
             <aside className="lg:col-span-4 bg-light-surface-dim rounded-xl border border-warm-sand-border p-6 shadow-sm sticky top-24 flex flex-col gap-5">
-              <h2 className="font-title text-title-lg text-light-on-surface">
-                Booking &amp; Payment Summary
-              </h2>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-title text-title-lg text-light-on-surface">
+                  Booking &amp; Payment Summary
+                </h2>
+                {hydrated && authUser && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm shrink-0">
+                    <span className="material-symbols-outlined text-label-md" aria-hidden="true">
+                      check_circle
+                    </span>
+                    <span>Signed In</span>
+                  </span>
+                )}
+              </div>
+
+              {hydrated && !authUser && (
+                <div className="rounded-xl border border-light-secondary/40 bg-light-secondary-container/50 p-3.5 flex items-start gap-2.5">
+                  <span
+                    className="material-symbols-outlined text-title-md text-light-on-secondary-container shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  >
+                    lock
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <span className="font-label text-label-md text-light-on-surface">
+                      Sign in required to confirm
+                    </span>
+                    <p className="font-body text-label-sm text-light-on-surface-variant">
+                      Sign in to verify your traveler account and unlock booking confirmation.
+                    </p>
+                  </div>
+                </div>
+              )}
 
               <form onSubmit={handleConfirmBooking} className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
@@ -287,25 +367,16 @@ export default function TripCartClient() {
                   </p>
                 )}
 
-                {confirmedRef ? (
-                  <div className="rounded-xl border border-light-tertiary/40 bg-light-tertiary-container/60 p-4 flex flex-col gap-2">
-                    <div className="flex items-center gap-2 text-light-tertiary font-label text-label-md">
-                      <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                        check_circle
-                      </span>
-                      <span>Booking Confirmed • #{confirmedRef}</span>
-                    </div>
-                    <p className="font-body text-body-sm text-light-on-surface">
-                      E-vouchers sent to <strong>{travelerEmail}</strong> for{' '}
-                      <strong>{travelerName}</strong>.
-                    </p>
-                    <Link
-                      href="/trip-planner"
-                      className="font-label text-label-sm text-light-primary hover:underline pt-1"
-                    >
-                      Open Personalized Trip Planner →
-                    </Link>
-                  </div>
+                {!authUser ? (
+                  <Link
+                    href="/sign-in?redirect=/trip-cart"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-opacity"
+                  >
+                    <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                      login
+                    </span>
+                    <span>Sign In to Confirm Booking</span>
+                  </Link>
                 ) : (
                   <button
                     type="submit"
