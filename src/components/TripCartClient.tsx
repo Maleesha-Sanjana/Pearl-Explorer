@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { FormEvent, useMemo, useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
@@ -38,6 +39,7 @@ function CartThumbnail({ src, alt, fallbackTitle }: { src: string; alt: string; 
 }
 
 export default function TripCartClient() {
+  const router = useRouter();
   const [aiChatOpen, setAiChatOpen] = useState(false);
   const [cartItems, setCartItems] = useState<TripCartBookingItem[]>(INITIAL_TRIP_CART_ITEMS);
   const [travelerName, setTravelerName] = useState('Clara Lindqvist');
@@ -79,7 +81,13 @@ export default function TripCartClient() {
       return;
     }
     setFormError(null);
-    setConfirmedRef('PE-2027-8492');
+    const params = new URLSearchParams({
+      ref: 'PE-2027-8841',
+      name: travelerName.trim(),
+      total: String(totalUsd),
+      items: cartItems.map((item) => item.id).join(','),
+    });
+    router.push(`/booking-confirmation?${params.toString()}`);
   };
 
   return (
