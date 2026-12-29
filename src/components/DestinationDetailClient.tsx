@@ -209,7 +209,7 @@ export default function DestinationDetailClient({ destination }: DestinationDeta
               </p>
 
               <Link
-                href="/tour-guides"
+                href={`/tour-guides/${destination.recommendedGuide.firstName.toLowerCase()}`}
                 className="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity"
               >
                 <span>View {destination.recommendedGuide.firstName}&apos;s Profile &amp; Chat</span>

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 interface JourneyModulesSectionProps {
   onOpenAiAssistant?: () => void;
 }
@@ -34,8 +36,8 @@ export default function JourneyModulesSection({ onOpenAiAssistant }: JourneyModu
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-          <a
-            href="#trip-planner"
+          <Link
+            href="/transport"
             className="group h-full bg-light-surface-container-low rounded-xl border border-warm-sand-border p-6 shadow-sm hover:border-light-primary transition-colors flex flex-col justify-between gap-5"
           >
             <div className="flex flex-col gap-3">
@@ -60,10 +62,10 @@ export default function JourneyModulesSection({ onOpenAiAssistant }: JourneyModu
                 arrow_forward
               </span>
             </span>
-          </a>
+          </Link>
 
-          <a
-            href="#destinations"
+          <Link
+            href="/safari-activities"
             className="group h-full bg-light-surface-container-low rounded-xl border border-warm-sand-border p-6 shadow-sm hover:border-light-primary transition-colors flex flex-col justify-between gap-5"
           >
             <div className="flex flex-col gap-3">
@@ -88,7 +90,7 @@ export default function JourneyModulesSection({ onOpenAiAssistant }: JourneyModu
                 arrow_forward
               </span>
             </span>
-          </a>
+          </Link>
 
           <a
             href="#trip-planner"

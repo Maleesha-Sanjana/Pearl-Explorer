@@ -171,8 +171,22 @@ export const MAP_STOPS: Record<(typeof PLANNER_DESTINATIONS)[number], MapStopInf
   },
 };
 
+export interface GuideReviewItem {
+  reviewer: string;
+  country: string;
+  rating: string;
+  tripTag: string;
+  comment: string;
+}
+
+export interface GuideChatMessage {
+  sender: 'guide' | 'user';
+  text: string;
+}
+
 export interface TourGuideItem {
   id: string;
+  firstName: string;
   name: string;
   specialty: string;
   specialtyTone: 'secondary' | 'tertiary';
@@ -183,7 +197,11 @@ export interface TourGuideItem {
   availability: string;
   ratePerDay: number;
   bio: string;
+  aboutLong: string;
   licenseId: string;
+  licenseBadge: string;
+  reviews: GuideReviewItem[];
+  initialChat: GuideChatMessage[];
   image: string;
   imageAlt: string;
 }
@@ -191,6 +209,7 @@ export interface TourGuideItem {
 export const TOUR_GUIDES: TourGuideItem[] = [
   {
     id: 'rohan',
+    firstName: 'Rohan',
     name: 'Rohan Perera',
     specialty: 'Cultural Triangle & Highlands',
     specialtyTone: 'secondary',
@@ -201,13 +220,45 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     availability: 'Available Jan – Mar',
     ratePerDay: 65,
     bio: 'Archaeology graduate specializing in Sigiriya, Polonnaruwa, and scenic Kandy–Ella rail routes.',
+    aboutLong:
+      "An archaeology graduate from the University of Peradeniya, Rohan specializes in bringing Sri Lanka's ancient kingdoms, Buddhist heritage, and scenic hill-country train journeys to life for international travelers.",
     licenseId: 'SLTDA-NTG-2184',
+    licenseBadge: 'SLTDA National Guide #NG-1402',
+    reviews: [
+      {
+        reviewer: 'Clara Lindqvist',
+        country: 'Sweden',
+        rating: '5.0',
+        tripTag: '12-Day Loop',
+        comment:
+          '"Collaborating with Rohan on our itinerary before leaving Stockholm made every train connection, Sigiriya sunrise climb, and temple visit effortless."',
+      },
+      {
+        reviewer: 'Lukas Weber',
+        country: 'Germany',
+        rating: '4.9',
+        tripTag: '8-Day Cultural Route',
+        comment:
+          '"Having a German-speaking archaeologist explain Polonnaruwa and Dambulla cave murals transformed every stop into an unforgettable story."',
+      },
+    ],
+    initialChat: [
+      {
+        sender: 'guide',
+        text: 'Ayubowan Clara! I saw your Jan 14–26 dates. Shall we schedule Sigiriya on Day 2 morning and take the 08:47 scenic train from Kandy to Ella?',
+      },
+      {
+        sender: 'user',
+        text: 'Yes please! Can we also add a spice garden lunch near Matale?',
+      },
+    ],
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrA3hso4kVrEjZedapcXXgxp_V2cs67wpBlE59LWsLsDW_pLh50gTr_kaWztS4C9T3FHZ6MGC7tl16qdH-qGG4ZHEi3qpUxaVtBh1_88EwhVJFQZF5tCHE9lFw-ncxIbXAv2LA_n1ZN46KGcUoaajHn0CdErPdaHBihpqoGBftwGx53RPLVmhW4AQvzpT4sX-60cB0VAHtxvLJDmZcJQ0bHh2YgmtQXVdhasdQtlZpCiavnSJR2J',
     imageAlt: 'Rohan Perera, Sri Lankan Tour Guide',
   },
   {
     id: 'amaya',
+    firstName: 'Amaya',
     name: 'Amaya Wickramasinghe',
     specialty: 'Heritage, Tea & Gastronomy',
     specialtyTone: 'secondary',
@@ -218,13 +269,45 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     availability: 'Available Now',
     ratePerDay: 70,
     bio: 'Culinary storyteller curating spice garden visits, Galle Fort walks, and Nuwara Eliya tea tastings.',
+    aboutLong:
+      'A heritage storyteller and culinary researcher from Galle, Amaya curates intimate village kitchen tastings, historic Dutch Fort walks, and single-origin Ceylon tea estate experiences across the hill country and southern coast.',
     licenseId: 'SLTDA-NTG-3041',
+    licenseBadge: 'SLTDA National Guide #NG-3041',
+    reviews: [
+      {
+        reviewer: 'Yuki Takahashi',
+        country: 'Japan',
+        rating: '5.0',
+        tripTag: '9-Day Tea & Coast',
+        comment:
+          '"Amaya introduced us to family-run clay-pot kitchens in Kandy and private tea tastings in Nuwara Eliya that we would never have found alone."',
+      },
+      {
+        reviewer: 'Claire Moreau',
+        country: 'France',
+        rating: '5.0',
+        tripTag: '10-Day Heritage Tour',
+        comment:
+          '"Her French commentary along Galle Fort ramparts and spice estates made our family honeymoon seamless and deeply authentic."',
+      },
+    ],
+    initialChat: [
+      {
+        sender: 'guide',
+        text: 'Ayubowan! Would you like to include a private Silver Tips tea tasting in Nuwara Eliya before we take the afternoon train into Ella?',
+      },
+      {
+        sender: 'user',
+        text: 'That sounds wonderful — plus a sunset walking tour inside Galle Fort!',
+      },
+    ],
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrBcX5d1k30zxh37fhswWm8TnQZn1Jc4hhoXirTdhhMR1FPcGJfMtuV7jodJ4u7Yk8Qj-gcVSFF4EqiHknAYr-rzvWJm0DJLEu-unGySQNP2ubtx4zKOUnND4npX1kX9Cw_IK0s1WrB0KmnQ8laAm1nWjGXhMS8PQMOXzdEF7wBddBmmMk2mI172Z2UcFZuk3i5Kj1Zyjvzlg3EP4pY0BISqiRjxs03uaMG8IWWkeFmZJHk4uF-K',
     imageAlt: 'Amaya Wickramasinghe, Sri Lankan Tour Guide',
   },
   {
     id: 'kasun',
+    firstName: 'Kasun',
     name: 'Kasun Jayawardena',
     specialty: 'Wildlife Safari & Photography',
     specialtyTone: 'tertiary',
@@ -235,12 +318,47 @@ export const TOUR_GUIDES: TourGuideItem[] = [
     availability: 'Available Feb – Apr',
     ratePerDay: 80,
     bio: 'Certified naturalist guiding ethical leopard safaris in Yala, Minneriya, and Wilpattu National Parks.',
+    aboutLong:
+      "A certified wildlife naturalist and conservation photographer with 14 years across Sri Lanka's national parks, Kasun leads uncrowded dawn leopard tracking in Yala, elephant gatherings in Minneriya, and blue whale expeditions off Mirissa.",
     licenseId: 'SLTDA-NTG-1659',
+    licenseBadge: 'SLTDA Wildlife Specialist #WG-1659',
+    reviews: [
+      {
+        reviewer: 'Liam Henderson',
+        country: 'Australia',
+        rating: '5.0',
+        tripTag: 'Family Safari Trip',
+        comment:
+          '"Kasun knew every quiet river track in Yala — we spotted two wild leopards and a sloth bear far away from the main jeep crowds."',
+      },
+      {
+        reviewer: 'Kenji Sato',
+        country: 'Japan',
+        rating: '4.9',
+        tripTag: '7-Day Photo Safari',
+        comment:
+          '"His patience with golden-hour positioning and Japanese bird-life explanations helped me capture my best wildlife shots ever."',
+      },
+    ],
+    initialChat: [
+      {
+        sender: 'guide',
+        text: 'Ayubowan! For Yala, I recommend a 05:30 AM entry via Palatupana gate into Block 1, followed by coastal lagoon tracks at golden hour.',
+      },
+      {
+        sender: 'user',
+        text: 'Great — can we combine Yala with a morning whale cruise in Mirissa?',
+      },
+    ],
     image:
       'https://lh3.googleusercontent.com/aida/ALJJyrBl9HOSwH6YsxaP6oPSJbZh0OEfoDpG1KiQFK9reA0wVpTAfZujIt881cY6QYm8r1hFYR-RycPraVXMs4L4FKyoK0md8Oo49b1gwfT1zUp_froorTP5LOROco7_0rIyt2ktCKRIzFM5_2zMIobM1cnRdYy3d_aojAr9va5wb4wjCC4G11FuOODvmBv_5vIeV-mIZoZdoIGq6p4mE9dAvwy8YzeuFGFMlgZw8bNT4An-AEpBWgxo',
     imageAlt: 'Kasun Jayawardena, Wildlife Safari Specialist',
   },
 ];
+
+export function getTourGuideBySlug(slug: string): TourGuideItem | undefined {
+  return TOUR_GUIDES.find((guide) => guide.id === slug);
+}
 
 export interface HotelItem {
   id: string;
@@ -267,9 +385,8 @@ export const HOTELS: HotelItem[] = [
     name: 'Cape Weligama Cliff Villas',
     amenities: 'Infinity Pool • Spa • Ocean Dining • Free Wi-Fi',
     pricePerNight: 320,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBqbC5u5aqtcvUl5b-HE5XDfAxQNmR33sF_HyHy0aHnjxLcpGnflcoX2WT8IS20npK64j8X4-HqEPTgF6E9IbtdKOvEmFbKgibe17XPofrlWY2_TvZHwVNqCEfmnDydjZdxQ_CGdO9HK3RECWl6EDKNyoWRDGjM_qqHhPFLvQhM1QUTm24us14qbvXJHQdUm4LxCe4UUNOUyFBEVfQ-y7qfprrm6KkfsYCdswHa7HeNJphdTWNV0uMPJoT3WmFW',
-    imageAlt: 'Clifftop infinity pool resort in Weligama',
+    image: '/images/hotels/cape-weligama.jpg',
+    imageAlt: 'Clifftop infinity pool resort overlooking the Indian Ocean in Weligama',
   },
   {
     id: '98-acres',
@@ -281,9 +398,8 @@ export const HOTELS: HotelItem[] = [
     name: '98 Acres Tea Sanctuary',
     amenities: 'Mountain View • Breakfast Included • Yoga Deck',
     pricePerNight: 165,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAxte-aFinfwoP2PAlEpg-Rlyd-EzdB-ERd3PkngVV26VHKIH_jywMtdLAqgO84mzCjG8Dk_o4Sf51NqCvAe8MF_LFXNiEH7pcXYDRPjrtX4MUz6SLChFLd7vbQtlPfJOjtUCW2kSgzJBMjLo26YJ4gi4wQOthW4fOvgsL4khhRPEklg_k5CF1rvEUfU4f8gcyEo1vM3CbVUJqVH1tFRfuwn6TTHDFErefEsTzafSS1BjJje6SbOnXJSE_8xO5p',
-    imageAlt: 'Boutique eco-lodge terrace overlooking Ella tea hills',
+    image: '/images/hotels/98-acres.jpg',
+    imageAlt: 'Boutique thatched eco-lodge terrace overlooking misty Ella tea plantations',
   },
   {
     id: 'amangalla',
@@ -295,9 +411,47 @@ export const HOTELS: HotelItem[] = [
     name: 'Amangalla Courtyard Suites',
     amenities: 'Plunge Pool • Airport Shuttle • Heritage Library',
     pricePerNight: 210,
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBlj24llUm7M36d_8g7n-cBL3vgX5Z7V7hFFHJ0aTRax8DPjs3NPBCAt0RCIQmvVaFmpMHGF0Tw3l8j1Yx2gXc_ztQ8GayuqdQUW6LxAmauZvOeC5ccy5ZU4Z_64ss98jd-1Y46msfwSeEbixfSl5hdxsZyVIKdZYgdpVFkYxo51V0tpHgly08jXeLPEqTN2_MYXl_BR4ZgP6-ybI-5xAvNAv_XWA92ySPf1wGpJfHrOqYUcZyfdzy5ZmVfkTRO4g',
-    imageAlt: 'Restored colonial courtyard hotel in Galle Fort',
+    image: '/images/hotels/amangalla.jpg',
+    imageAlt: 'Restored Dutch-colonial courtyard heritage hotel inside Galle Fort',
+  },
+  {
+    id: 'heritance-kandalama',
+    label: 'Dambulla • Cliff Eco-Resort',
+    labelTone: 'tertiary',
+    locationGroup: 'Sigiriya & Kandy',
+    stayType: 'Luxury Eco-Resort',
+    rating: 4.8,
+    name: 'Heritance Kandalama Eco-Resort',
+    amenities: 'Lake View Pool • Ayurveda Spa • Sigiriya Access',
+    pricePerNight: 185,
+    image: '/images/hotels/heritance-kandalama.jpg',
+    imageAlt: 'Geoffrey Bawa style green-covered eco-resort overlooking Kandalama Lake and Sigiriya Rock',
+  },
+  {
+    id: 'wild-coast-yala',
+    label: 'Yala • Safari Tented Camp',
+    labelTone: 'secondary',
+    locationGroup: 'Yala & South Coast',
+    stayType: 'Safari Tented Camp',
+    rating: 4.9,
+    name: 'Wild Coast Tented Lodge',
+    amenities: '4x4 Leopard Safari • All-Inclusive Dining • Private Plunge',
+    pricePerNight: 390,
+    image: '/images/hotels/wild-coast-yala.jpg',
+    imageAlt: 'Cocoon luxury safari tented camp beside golden dunes and wild coast in Yala',
+  },
+  {
+    id: 'cinnamon-citadel-kandy',
+    label: 'Kandy • Riverside Heritage',
+    labelTone: 'tertiary',
+    locationGroup: 'Sigiriya & Kandy',
+    stayType: 'Heritage Manor',
+    rating: 4.7,
+    name: 'Cinnamon Citadel Kandy',
+    amenities: 'Riverfront Pool • Temple Transfers • Free Breakfast',
+    pricePerNight: 115,
+    image: '/images/hotels/cinnamon-citadel-kandy.jpg',
+    imageAlt: 'Kandyan riverside heritage hotel overlooking the Mahaweli River and misty hills',
   },
 ];
 
@@ -336,5 +490,461 @@ export const TESTIMONIALS: TestimonialItem[] = [
     meta: 'Tokyo, Japan • Solo Cultural Tour',
     avatar:
       'https://lh3.googleusercontent.com/aida/ALJJyrAJtQ-b0AOQj_u-jO-4EsGSVK6V-Gf5hSIu8krYuViREFNluTkReKsBqQQOhGht4pRa-ZbcKHu62rX8ky-tPW5EFRetZIu6Aiw63_DQD-K903OGk7Ujh4Xk4e5kYIE7b--_trtc8loKsBWftXrgQzq9fMKVw-ZzWs74IfMeKLZLdqDq_JPYqmdZFCaTfUydFEeGxNAOiKP3mLpMZFXp8fKUDxBn49lKRfK8AaQ1wcf0SoZNqVGdWtznJ4jJWA',
+  },
+];
+
+export type TransportCategory =
+  | 'All Fleet & Transfers'
+  | 'Private Vehicles'
+  | 'Airport Transfers'
+  | 'Scenic Rail & Tuk-Tuk'
+  | 'Chauffeur Packages';
+
+export interface TransportOptionItem {
+  id: string;
+  category: Exclude<TransportCategory, 'All Fleet & Transfers'>;
+  eyebrow: string;
+  eyebrowTone: 'secondary' | 'tertiary';
+  title: string;
+  description: string;
+  priceLabel: string;
+  priceUnit: string;
+  ctaLabel: string;
+  image?: string;
+  imageAlt?: string;
+  icon?: string;
+  iconTone?: 'secondary' | 'tertiary';
+  specs: string[];
+}
+
+export const TRANSPORT_OPTIONS: TransportOptionItem[] = [
+  {
+    id: 'toyota-prado-suv',
+    category: 'Private Vehicles',
+    eyebrow: 'Private SUV + Driver',
+    eyebrowTone: 'secondary',
+    title: 'Toyota Prado / Hybrid Sedan',
+    description: 'Up to 3 passengers • 3 suitcases • Driver: Nimal S. (4.9★)',
+    priceLabel: '$65',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Car',
+    image: '/images/transport/coastal-suv.jpg',
+    imageAlt: 'Silver SUV cruising along a palm-fringed southern Sri Lanka coastal highway',
+    specs: ['Dual-Zone A/C', 'Highway Tolls Included', 'Child Seat Available'],
+  },
+  {
+    id: 'toyota-kdh-van',
+    category: 'Private Vehicles',
+    eyebrow: 'Luxury Van + Driver',
+    eyebrowTone: 'secondary',
+    title: 'Toyota KDH High-Roof Van',
+    description: 'Up to 8 passengers • Wi-Fi • Driver: Ruwan K. (4.95★)',
+    priceLabel: '$85',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Van',
+    image: '/images/transport/highland-kdh-van.jpg',
+    imageAlt: 'White Toyota KDH high-roof van driving through emerald green Sri Lankan tea hills',
+    specs: ['Reclining Captain Seats', '4G Onboard Wi-Fi', 'Ample Luggage Bay'],
+  },
+  {
+    id: 'bandaranaike-express',
+    category: 'Airport Transfers',
+    eyebrow: 'CMB Airport Pickup',
+    eyebrowTone: 'secondary',
+    title: 'Bandaranaike Express',
+    description:
+      '24/7 flight tracking, meet & greet at arrivals, direct to Colombo, Galle, or Kandy.',
+    priceLabel: 'From $38',
+    priceUnit: '',
+    ctaLabel: 'Reserve',
+    icon: 'flight_land',
+    iconTone: 'secondary',
+    specs: ['90-Min Free Wait', 'Name Board Greeting', 'Expressway Tolls Included'],
+  },
+  {
+    id: 'multi-day-chauffeur',
+    category: 'Chauffeur Packages',
+    eyebrow: 'Dedicated Chauffeur',
+    eyebrowTone: 'tertiary',
+    title: 'Multi-Day Private Driver',
+    description:
+      'SLTDA-certified chauffeur-guide for full island loops with flexible daily stops.',
+    priceLabel: '$75',
+    priceUnit: '/ day',
+    ctaLabel: 'Select',
+    icon: 'directions_car',
+    iconTone: 'tertiary',
+    specs: ['Driver Stay Covered', 'Unlimited Loop km', 'English / German / French'],
+  },
+  {
+    id: 'kandy-ella-blue-train',
+    category: 'Scenic Rail & Tuk-Tuk',
+    eyebrow: 'Scenic Highland Rail',
+    eyebrowTone: 'tertiary',
+    title: 'Kandy → Ella Blue Train (1st Class)',
+    description:
+      'Guaranteed reserved 1st-class A/C or observation seats with driver luggage transfer to Ella.',
+    priceLabel: '$45',
+    priceUnit: '/ seat',
+    ctaLabel: 'Reserve Seat',
+    image: '/images/transport/scenic-blue-train.jpg',
+    imageAlt: 'Blue Sri Lankan scenic train crossing a stone viaduct bridge in misty tea country',
+    specs: ['Guaranteed Window Seat', 'Station Drop & Pickup', 'Luggage Driven Ahead'],
+  },
+  {
+    id: 'coastal-tuktuk-hire',
+    category: 'Scenic Rail & Tuk-Tuk',
+    eyebrow: 'Local Short-Hop • Galle & Ella',
+    eyebrowTone: 'secondary',
+    title: 'Bajaj Tuk-Tuk (Driver or Self-Drive)',
+    description:
+      'Hop between hidden southern coves, cafes, and Galle Fort ramparts with AAC license help.',
+    priceLabel: '$28',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Tuk-Tuk',
+    image: '/images/transport/sri-lanka-tuktuk.jpg',
+    imageAlt: 'Clean tropical green and yellow Sri Lankan tuk-tuk parked beside coastal palms',
+    specs: ['AAC Permit Support', 'Full Insurance', 'Bluetooth Speaker & Rain Cover'],
+  },
+  {
+    id: 'group-mini-coach',
+    category: 'Private Vehicles',
+    eyebrow: 'Group Family Coach',
+    eyebrowTone: 'secondary',
+    title: '14-Seater Rosa Mini Coach',
+    description:
+      'Spacious A/C coach with separate luggage boot and guide microphone for family retreats.',
+    priceLabel: '$135',
+    priceUnit: '/ day',
+    ctaLabel: 'Book Coach',
+    icon: 'airport_shuttle',
+    iconTone: 'secondary',
+    specs: ['14 Guests + Guide', 'Dedicated Luggage Boot', 'Fuel & Expressways'],
+  },
+  {
+    id: 'domestic-seaplane-hop',
+    category: 'Airport Transfers',
+    eyebrow: 'Domestic Air Taxi',
+    eyebrowTone: 'tertiary',
+    title: 'Cinnamon Air / Seaplane Hop',
+    description:
+      '40-minute scenic floatplane transfers from CMB or Colombo to Kandy, Sigiriya, or Yala.',
+    priceLabel: 'From $195',
+    priceUnit: '/ seat',
+    ctaLabel: 'Check Flights',
+    icon: 'flight_takeoff',
+    iconTone: 'tertiary',
+    specs: ['23 kg Luggage Allowance', 'Lake & Runway Drops', 'Private Ground Link'],
+  },
+];
+
+export interface TransferRouteEstimate {
+  id: string;
+  origin: string;
+  destination: string;
+  distanceKm: number;
+  duration: string;
+  highwayNote: string;
+  sedanFare: number;
+  vanFare: number;
+}
+
+export const AIRPORT_TRANSFER_ROUTES: TransferRouteEstimate[] = [
+  {
+    id: 'cmb-colombo',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Colombo Fort / Galle Face',
+    distanceKm: 34,
+    duration: '45 mins',
+    highwayNote: 'E03 Airport Expressway',
+    sedanFare: 38,
+    vanFare: 48,
+  },
+  {
+    id: 'cmb-galle',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Galle Fort & Unawatuna',
+    distanceKm: 154,
+    duration: '2h 15m',
+    highwayNote: 'Southern Expressway (E01)',
+    sedanFare: 88,
+    vanFare: 112,
+  },
+  {
+    id: 'cmb-kandy',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Kandy Cultural Capital',
+    distanceKm: 105,
+    duration: '2h 50m',
+    highwayNote: 'Central Expressway (E04)',
+    sedanFare: 72,
+    vanFare: 92,
+  },
+  {
+    id: 'cmb-sigiriya',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Sigiriya & Dambulla',
+    distanceKm: 148,
+    duration: '3h 30m',
+    highwayNote: 'Central Expressway via Kurunegala',
+    sedanFare: 84,
+    vanFare: 108,
+  },
+  {
+    id: 'cmb-ella',
+    origin: 'CMB Airport (Katunayake)',
+    destination: 'Ella Tea Highlands',
+    distanceKm: 228,
+    duration: '5h 30m',
+    highwayNote: 'Scenic Hill-Country Ascent',
+    sedanFare: 125,
+    vanFare: 155,
+  },
+  {
+    id: 'kandy-ella-luggage',
+    origin: 'Kandy Station',
+    destination: 'Ella Hotels (Luggage Transfer)',
+    distanceKm: 138,
+    duration: '4h 10m',
+    highwayNote: 'Wait at Ella Station for Blue Train',
+    sedanFare: 68,
+    vanFare: 85,
+  },
+  {
+    id: 'galle-yala',
+    origin: 'Galle / Weligama',
+    destination: 'Yala National Park Gate',
+    distanceKm: 146,
+    duration: '2h 30m',
+    highwayNote: 'Southern Expressway Extension',
+    sedanFare: 82,
+    vanFare: 104,
+  },
+];
+
+export const TRANSPORT_GUARANTEES = [
+  {
+    icon: 'local_gas_station',
+    title: 'Fuel & Expressways Included',
+    detail: 'All E01–E04 highway tolls, fuel, and parking fees are bundled in your upfront quote.',
+  },
+  {
+    icon: 'verified_user',
+    title: 'SLTDA-Verified Chauffeurs',
+    detail: 'English-speaking, background-checked drivers rated 4.9★+ by international travelers.',
+  },
+  {
+    icon: 'luggage',
+    title: 'Train-Day Luggage Relay',
+    detail: 'Ride the Kandy → Ella scenic train light while your driver carries bags to your hotel.',
+  },
+  {
+    icon: 'flight_land',
+    title: 'Live Flight Monitoring',
+    detail: 'Free 90-minute arrival wait at CMB with 24/7 WhatsApp & emergency dispatch backup.',
+  },
+];
+
+export type SafariActivityCategory =
+  | 'All Adventures'
+  | 'Wildlife Safaris'
+  | 'Ocean & Reef'
+  | 'Highlands & Waterfalls'
+  | 'Culture & Workshops';
+
+export interface SafariActivityItem {
+  id: string;
+  category: Exclude<SafariActivityCategory, 'All Adventures'>;
+  meta: string;
+  title: string;
+  description: string;
+  price: number;
+  bestMonths: string;
+  includes: string;
+  image?: string;
+  imageAlt?: string;
+  icon?: string;
+  iconTone?: 'tertiary' | 'secondary' | 'amber';
+}
+
+export const SAFARI_ACTIVITIES: SafariActivityItem[] = [
+  {
+    id: 'yala-leopard-safari',
+    category: 'Wildlife Safaris',
+    meta: 'Yala • 6 Hours',
+    title: 'Yala Leopard Safari',
+    description: 'Private 4x4 dawn tracking in Block 1.',
+    price: 95,
+    bestMonths: 'Feb – Jul (Dry Season)',
+    includes: '4x4 Jeep • Tracker • Park Entry Permits',
+    image: '/images/activities/yala-leopard-safari.jpg',
+    imageAlt: 'Sri Lankan leopard resting on a sunlit granite boulder in Yala National Park',
+  },
+  {
+    id: 'minneriya-elephant-safari',
+    category: 'Wildlife Safaris',
+    meta: 'Minneriya • 4 Hours',
+    title: 'Minneriya Elephant Safari',
+    description: 'Witness wild elephant herds by the reservoir.',
+    price: 80,
+    bestMonths: 'Jun – Oct (The Gathering)',
+    includes: 'Private 4x4 • Naturalist • Bottled Water',
+    image: '/images/activities/minneriya-elephant-safari.jpg',
+    imageAlt: 'Wild Asian elephant herd beside Minneriya reservoir at sunset',
+  },
+  {
+    id: 'mirissa-whale-watching',
+    category: 'Ocean & Reef',
+    meta: 'Mirissa • 4.5 Hours',
+    title: 'Whale Watching',
+    description: 'Eco-certified boat to spot blue whales & dolphins.',
+    price: 65,
+    bestMonths: 'Nov – Apr (Calm South Sea)',
+    includes: 'WDC-Compliant Catamaran • Light Breakfast',
+    image: '/images/activities/mirissa-whale-watching.jpg',
+    imageAlt: 'Blue whale tail fluke splashing in deep turquoise ocean off Mirissa',
+  },
+  {
+    id: 'udawalawe-safari',
+    category: 'Wildlife Safaris',
+    meta: 'Udawalawe • 4 Hours',
+    title: 'Udawalawe Safari',
+    description: 'Guaranteed elephant sightings & Transit Home visit.',
+    price: 75,
+    bestMonths: 'Year-Round',
+    includes: 'Morning or Afternoon 4x4 • Park Tickets',
+    icon: 'pets',
+    iconTone: 'tertiary',
+  },
+  {
+    id: 'highland-hiking',
+    category: 'Highlands & Waterfalls',
+    meta: 'Knuckles & Ella • Full Day',
+    title: 'Highland Hiking',
+    description: 'Guided cloud-forest & Ella Rock ridge treks.',
+    price: 45,
+    bestMonths: 'Jan – Sep',
+    includes: 'Certified Trekker • Trail Picnic Lunch',
+    icon: 'hiking',
+    iconTone: 'tertiary',
+  },
+  {
+    id: 'waterfall-adventures',
+    category: 'Highlands & Waterfalls',
+    meta: 'Diyaluma • Half Day',
+    title: 'Waterfall Adventures',
+    description: 'Upper Diyaluma infinity pools & canyon swims.',
+    price: 50,
+    bestMonths: 'Dec – Aug',
+    includes: 'Local Guide • Safety Gear • Transfers',
+    icon: 'waves',
+    iconTone: 'amber',
+  },
+  {
+    id: 'coral-reef-snorkeling',
+    category: 'Ocean & Reef',
+    meta: 'Pigeon Island • 3 Hours',
+    title: 'Coral Reef Snorkeling',
+    description: 'Swim with sea turtles & reef sharks in Trincomalee.',
+    price: 40,
+    bestMonths: 'May – Oct (East Coast)',
+    includes: 'Boat Transfer • Snorkel Gear • Marine Permit',
+    icon: 'scuba_diving',
+    iconTone: 'secondary',
+  },
+  {
+    id: 'cultural-experiences',
+    category: 'Culture & Workshops',
+    meta: 'Kandy & Galle • 3 Hours',
+    title: 'Cultural Experiences',
+    description: 'Village cooking classes, tea plucking & craft workshops.',
+    price: 35,
+    bestMonths: 'Year-Round',
+    includes: 'Host Family Kitchen • Fresh Clay-Pot Lunch',
+    icon: 'restaurant',
+    iconTone: 'amber',
+  },
+];
+
+export const SAFARI_SEASONAL_TIPS = [
+  {
+    season: 'Nov – Apr • South & West Monsoon Calm',
+    badge: 'Winter / Spring Peak',
+    highlights: 'Best for Mirissa Blue Whales, Yala Block 1 dry trails, and Diyaluma canyon pools.',
+  },
+  {
+    season: 'May – Oct • East & Cultural Triangle Peak',
+    badge: 'Summer Gathering',
+    highlights: 'Peak Minneriya Elephant Gathering (150+ elephants) & calm Trincomalee Pigeon Island reefs.',
+  },
+  {
+    season: 'Year-Round • Low-Impact Ethical Charter',
+    badge: 'SLTDA Certified',
+    highlights: 'All safaris follow strict jeep-spacing rules, park naturalists, and zero elephant-riding pledges.',
+  },
+];
+
+export interface TripCartBookingItem {
+  id: string;
+  category: 'Hotel Stay' | 'Tour Guide' | 'Private Transport' | 'Safari & Activity';
+  categoryTone: 'amber' | 'teal';
+  dateMeta: string;
+  title: string;
+  subtitle: string;
+  price: number;
+  image: string;
+  imageAlt: string;
+  href: string;
+}
+
+export const INITIAL_TRIP_CART_ITEMS: TripCartBookingItem[] = [
+  {
+    id: 'cart-cape-weligama',
+    category: 'Hotel Stay',
+    categoryTone: 'amber',
+    dateMeta: 'Jan 18 – Jan 21 (3 nights)',
+    title: 'Cape Weligama Cliff Villas',
+    subtitle: 'Ocean Cliff Villa • Daily Breakfast & Airport Pickup Included',
+    price: 960,
+    image: '/images/hotels/cape-weligama.jpg',
+    imageAlt: 'Cape Weligama cliffside infinity pool villa in Sri Lanka',
+    href: '/hotels',
+  },
+  {
+    id: 'cart-rohan-perera',
+    category: 'Tour Guide',
+    categoryTone: 'teal',
+    dateMeta: 'Jan 14 – Jan 21 (8 days)',
+    title: 'Rohan Perera — Licensed Specialist',
+    subtitle: 'Cultural Triangle & Highlands • English & German • $65 / day',
+    price: 520,
+    image:
+      'https://lh3.googleusercontent.com/aida/ALJJyrA3hso4kVrEjZedapcXXgxp_V2cs67wpBlE59LWsLsDW_pLh50gTr_kaWztS4C9T3FHZ6MGC7tl16qdH-qGG4ZHEi3qpUxaVtBh1_88EwhVJFQZF5tCHE9lFw-ncxIbXAv2LA_n1ZN46KGcUoaajHn0CdErPdaHBihpqoGBftwGx53RPLVmhW4AQvzpT4sX-60cB0VAHtxvLJDmZcJQ0bHh2YgmtQXVdhasdQtlZpCiavnSJR2J',
+    imageAlt: 'Rohan Perera, SLTDA-licensed Sri Lankan tour guide',
+    href: '/tour-guides/rohan',
+  },
+  {
+    id: 'cart-toyota-prado',
+    category: 'Private Transport',
+    categoryTone: 'amber',
+    dateMeta: 'Jan 14 – Jan 26 (12 days)',
+    title: 'Toyota Prado / Hybrid SUV + Chauffeur',
+    subtitle: 'Fuel, Highway Tolls & CMB Airport Transfers Included • $65 / day',
+    price: 780,
+    image: '/images/transport/coastal-suv.jpg',
+    imageAlt: 'Toyota Prado / Hybrid SUV along a Sri Lankan coastal highway',
+    href: '/transport',
+  },
+  {
+    id: 'cart-yala-safari',
+    category: 'Safari & Activity',
+    categoryTone: 'teal',
+    dateMeta: 'Jan 22 • 5 Hours',
+    title: 'Yala Block 1 Dawn Leopard Safari (2 Guests)',
+    subtitle: 'Private 4x4 Jeep, Park Entry Tickets & Naturalist Tracker • $95 / guest',
+    price: 190,
+    image: '/images/activities/yala-leopard-safari.jpg',
+    imageAlt: 'Yala Block 1 leopard resting on a granite rock at dawn',
+    href: '/safari-activities',
   },
 ];

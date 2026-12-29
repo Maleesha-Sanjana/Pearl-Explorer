@@ -11,9 +11,9 @@ const NAV_LINKS = [
   { label: 'Explore Destinations', href: '/explore-destinations' },
   { label: 'Plan Your Trip', href: '/trip-planner' },
   { label: 'Tour Guides', href: '/tour-guides' },
-  { label: 'Hotels', href: '/#hotels' },
-  { label: 'Transport', href: '/#journey-modules' },
-  { label: 'Safari & Activities', href: '/#journey-modules' },
+  { label: 'Hotels', href: '/hotels' },
+  { label: 'Transport', href: '/transport' },
+  { label: 'Safari & Activities', href: '/safari-activities' },
   { label: 'Festivals', href: '/#journey-modules' },
 ];
 
@@ -62,7 +62,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
-            href="/trip-planner"
+            href="/trip-cart"
             aria-label="My Trip Cart"
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 font-label text-label-md hover:opacity-90 transition-opacity"
           >

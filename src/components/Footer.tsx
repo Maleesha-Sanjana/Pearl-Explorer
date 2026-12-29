@@ -79,10 +79,28 @@ export default function Footer() {
             Trip Planner
           </Link>
           <Link
+            href="/trip-cart"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            My Trip Cart
+          </Link>
+          <Link
             href="/tour-guides"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Tour Guides
+          </Link>
+          <Link
+            href="/hotels"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            Hotels &amp; Eco-Resorts
+          </Link>
+          <Link
+            href="/safari-activities"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            Safari &amp; Activities
           </Link>
           <Link
             href="/#journey-modules"
@@ -101,10 +119,10 @@ export default function Footer() {
             Visa &amp; Travel Guide
           </Link>
           <Link
-            href="/#journey-modules"
+            href="/transport"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
-            Airport Transfers
+            Airport Transfers &amp; Fleet
           </Link>
           <a
             href="mailto:hello@ceylonexplorer.lk"
