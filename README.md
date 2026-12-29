@@ -1,2 +1,2 @@
 # Pearl-Explorer
-Travel Your Own
+Travel Your Own Plan
