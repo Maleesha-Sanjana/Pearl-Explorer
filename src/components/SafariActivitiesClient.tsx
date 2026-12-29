@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import AiAssistantWidget from '@/components/AiAssistantWidget';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
@@ -10,7 +10,9 @@ import {
   SAFARI_ACTIVITIES,
   SAFARI_SEASONAL_TIPS,
   SafariActivityCategory,
+  SafariActivityItem,
 } from '@/data/landingData';
+import { CART_CHANGE_EVENT, getStoredTripCart, toggleTripCartItem } from '@/lib/tripStore';
 
 const CATEGORIES: SafariActivityCategory[] = [
   'All Adventures',
@@ -26,6 +28,21 @@ export default function SafariActivitiesClient() {
     useState<SafariActivityCategory>('All Adventures');
   const [bookedIds, setBookedIds] = useState<string[]>([]);
 
+  const getCartId = (activityId: string) =>
+    activityId === 'yala-leopard-safari' ? 'cart-yala-safari' : `safari-${activityId}`;
+
+  useEffect(() => {
+    const syncFromCart = () => {
+      const cartIds = new Set(getStoredTripCart().map((entry) => entry.id));
+      setBookedIds(
+        SAFARI_ACTIVITIES.filter((a) => cartIds.has(getCartId(a.id))).map((a) => a.id),
+      );
+    };
+    syncFromCart();
+    window.addEventListener(CART_CHANGE_EVENT, syncFromCart);
+    return () => window.removeEventListener(CART_CHANGE_EVENT, syncFromCart);
+  }, []);
+
   const filteredActivities = useMemo(() => {
     if (selectedCategory === 'All Adventures') return SAFARI_ACTIVITIES;
     return SAFARI_ACTIVITIES.filter((item) => item.category === selectedCategory);
@@ -38,10 +55,21 @@ export default function SafariActivitiesClient() {
     );
   }, [bookedIds]);
 
-  const toggleBooked = (id: string) => {
-    setBookedIds((prev) =>
-      prev.includes(id) ? prev.filter((existing) => existing !== id) : [...prev, id],
-    );
+  const toggleBooked = (activity: SafariActivityItem) => {
+    const updated = toggleTripCartItem({
+      id: getCartId(activity.id),
+      category: 'Safari & Activity',
+      categoryTone: 'teal',
+      dateMeta: `Jan 22 • ${activity.meta}`,
+      title: `${activity.title} (2 Guests)`,
+      subtitle: `${activity.includes} • $${activity.price} / guest`,
+      price: activity.price * 2,
+      image: activity.image ?? '/images/activities/yala-leopard-safari.jpg',
+      imageAlt: activity.imageAlt ?? activity.title,
+      href: '/safari-activities',
+    });
+    const cartIds = new Set(updated.map((entry) => entry.id));
+    setBookedIds(SAFARI_ACTIVITIES.filter((a) => cartIds.has(getCartId(a.id))).map((a) => a.id));
   };
 
   return (
@@ -180,7 +208,7 @@ export default function SafariActivitiesClient() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => toggleBooked(activity.id)}
+                        onClick={() => toggleBooked(activity)}
                         className={
                           isBooked
                             ? 'px-5 py-2 rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-md transition-colors'

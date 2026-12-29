@@ -124,6 +124,12 @@ export default function Footer() {
           >
             Airport Transfers &amp; Fleet
           </Link>
+          <Link
+            href="/sign-in"
+            className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
+          >
+            Traveler Sign In
+          </Link>
           <a
             href="mailto:hello@ceylonexplorer.lk"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
