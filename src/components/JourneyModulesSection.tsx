@@ -92,8 +92,8 @@ export default function JourneyModulesSection({ onOpenAiAssistant }: JourneyModu
             </span>
           </Link>
 
-          <a
-            href="#trip-planner"
+          <Link
+            href="/festivals"
             className="group h-full bg-light-surface-container-low rounded-xl border border-warm-sand-border p-6 shadow-sm hover:border-light-primary transition-colors flex flex-col justify-between gap-5"
           >
             <div className="flex flex-col gap-3">
@@ -118,7 +118,7 @@ export default function JourneyModulesSection({ onOpenAiAssistant }: JourneyModu
                 arrow_forward
               </span>
             </span>
-          </a>
+          </Link>
 
           <button
             type="button"

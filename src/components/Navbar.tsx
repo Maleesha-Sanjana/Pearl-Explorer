@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: 'Hotels', href: '/hotels' },
   { label: 'Transport', href: '/transport' },
   { label: 'Safari & Activities', href: '/safari-activities' },
-  { label: 'Festivals', href: '/#journey-modules' },
+  { label: 'Festivals', href: '/festivals' },
 ];
 
 export default function Navbar() {

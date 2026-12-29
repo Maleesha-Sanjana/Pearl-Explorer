@@ -948,3 +948,90 @@ export const INITIAL_TRIP_CART_ITEMS: TripCartBookingItem[] = [
     href: '/safari-activities',
   },
 ];
+
+export interface FeaturedFestivalItem {
+  id: string;
+  dateMeta: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
+  etiquetteTip: string;
+}
+
+export interface CulturalEventItem {
+  id: string;
+  dateMeta: string;
+  title: string;
+  description: string;
+  bestLocations: string;
+  whatToExpect: string;
+  etiquetteTip: string;
+}
+
+export const FEATURED_FESTIVALS: FeaturedFestivalItem[] = [
+  {
+    id: 'kandy-esala-perahera',
+    dateMeta: 'July – August • Kandy',
+    title: 'Kandy Esala Perahera',
+    description:
+      'Grand ten-night torchlit pageant with traditional Kandyan drummers, fire dancers, and ceremonial elephants.',
+    image: '/images/festivals/kandy-esala-perahera.jpg',
+    imageAlt: 'Kandyan drummers, fire dancers, and illuminated temple elephant during Esala Perahera',
+    highlights: [
+      'Ten nightly processions culminating on Nikini Poya night around Temple of the Sacred Tooth Relic',
+      'Kumbal Perahera (nights 1–5) & grand Randoli Perahera (nights 6–10)',
+      'Reserved balcony viewing seats available near Dalada Veediya',
+    ],
+    etiquetteTip: 'Dress modestly and book central Kandy hotels or viewing seats at least 60 days ahead.',
+  },
+  {
+    id: 'vesak-lantern-festival',
+    dateMeta: 'May Full Moon • Island-wide',
+    title: 'Vesak Lantern Festival',
+    description:
+      'Streets and temples glow with hand-crafted bamboo lanterns and free community hospitality stalls (Dansal).',
+    image: '/images/festivals/vesak-lantern-festival.jpg',
+    imageAlt: 'Illuminated traditional Sri Lankan bamboo Vesak lanterns glowing at twilight',
+    highlights: [
+      'Giant illuminated bamboo lanterns (Vesak Koodu) & Pandol story displays across Colombo and Kandy',
+      'Gangaramaya Temple & Beira Lake lantern islands lit throughout the full-moon week',
+      'Warm Sri Lankan hospitality with free rice, ice cream, and herbal tea at community Dansal stalls',
+    ],
+    etiquetteTip: 'Carry small cash for temple offerings and wear light white attire when visiting shrines.',
+  },
+];
+
+export const CULTURAL_EVENTS: CulturalEventItem[] = [
+  {
+    id: 'sinhala-tamil-new-year',
+    dateMeta: 'April 13–14 • Nationwide',
+    title: 'Sinhala & Tamil New Year',
+    description: 'Traditional village games, sweetmeats, and auspicious family feasts.',
+    bestLocations: 'Kandy, Galle Villages & Jaffna',
+    whatToExpect:
+      'Families light hearth fires at astrologically auspicious times, share plates of Kiribath (milk rice), Kavum, and Kokis, and gather for tug-of-war, pillow fighting, and traditional Raban drumming.',
+    etiquetteTip: 'Intercity trains and shops close on Apr 13–14; arrange private transfers in advance.',
+  },
+  {
+    id: 'poson-festival',
+    dateMeta: 'June Full Moon • Mihintale',
+    title: 'Poson Festival',
+    description: 'Candlelit pilgrimages across Anuradhapura and Mihintale rock steps.',
+    bestLocations: 'Mihintale Sacred Mountain & Anuradhapura Ancient City',
+    whatToExpect:
+      'White-clad pilgrims ascend 1,840 ancient stone steps to Mihintale summit at dusk while oil lamps illuminate Ruwanwelisaya and Sri Maha Bodhi across the Sacred City.',
+    etiquetteTip: 'Wear shoulders-and-knees-covered white clothing and remove footwear at sacred terraces.',
+  },
+  {
+    id: 'local-cultural-events',
+    dateMeta: 'Seasonal • Jaffna & Galle',
+    title: 'Local Cultural Events',
+    description: 'Nallur Kovil Chariot Festival & Galle Literary Festival.',
+    bestLocations: 'Nallur (Aug) • Galle Fort (Jan/Feb)',
+    whatToExpect:
+      'Experience 25 days of sacred brass-chariot processions and Nadaswaram music at Nallur Kandaswamy Kovil in August, or author salons and jazz nights along Galle Fort ramparts in January.',
+    etiquetteTip: 'Men must remove shirts before entering Nallur Kovil’s inner sanctum courtyard.',
+  },
+];

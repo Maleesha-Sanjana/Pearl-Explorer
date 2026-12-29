@@ -103,7 +103,7 @@ export default function Footer() {
             Safari &amp; Activities
           </Link>
           <Link
-            href="/#journey-modules"
+            href="/festivals"
             className="font-body text-body-sm text-light-on-primary/80 hover:text-light-on-primary"
           >
             Festivals
